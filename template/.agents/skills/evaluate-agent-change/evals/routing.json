@@ -1,0 +1,157 @@
+[
+  {
+    "id": "copy",
+    "request": "Correct a typo on signup.",
+    "lead": "verify-user-journey",
+    "support": [],
+    "evidence": "Changed text is visible in the rendered signup flow."
+  },
+  {
+    "id": "export",
+    "request": "Verify another workspace cannot read exports.",
+    "lead": "multi-tenant-data-isolation",
+    "support": [
+      "secure-endpoint-authorization"
+    ],
+    "evidence": "A two-tenant fixture shows the denied read."
+  },
+  {
+    "id": "restore",
+    "request": "Rehearse migration recovery.",
+    "lead": "release-and-recover",
+    "support": [],
+    "evidence": "A timed disposable restore recovers the fixture and reports recovery point."
+  },
+  {
+    "id": "pilot",
+    "request": "Should we fund a second paid pilot?",
+    "lead": "venture-product-brief",
+    "support": [],
+    "evidence": "A decision uses cost per outcome and a defined investment threshold."
+  },
+  {
+    "id": "architecture",
+    "request": "Choose an architecture for a growing queue worker.",
+    "lead": "product-architecture",
+    "support": [],
+    "evidence": "A traced job path, workload forecast and scale trigger support the decision."
+  },
+  {
+    "id": "environment",
+    "request": "Bootstrap the service from a clean checkout.",
+    "lead": "reproducible-environments",
+    "support": [],
+    "evidence": "Exact commands complete a journey using isolated data."
+  },
+  {
+    "id": "resume",
+    "request": "Resume an interrupted PR.",
+    "lead": "resume-bounded-work",
+    "support": [
+      "github-source-of-truth"
+    ],
+    "evidence": "The checkpoint identifies the existing PR and next action without duplicating work."
+  },
+  {
+    "id": "trigger",
+    "request": "Compare new agent trigger wording.",
+    "lead": "evaluate-agent-change",
+    "support": [
+      "token-efficient-skill-usage"
+    ],
+    "evidence": "Same cases and rubric are used on baseline and candidate."
+  },
+  {
+    "id": "advisory",
+    "request": "Triage a new dependency advisory.",
+    "lead": "dependency-security-audit",
+    "support": [],
+    "evidence": "Resolved version and dependency path support the remediation decision."
+  },
+  {
+    "id": "billing",
+    "request": "Redesign a confusing billing workflow.",
+    "lead": "saas-product-ux",
+    "support": [
+      "verify-user-journey"
+    ],
+    "evidence": "A user can identify the price change and complete the flow."
+  },
+  {
+    "id": "work-order-engine",
+    "request": "Prepare a work order for this venture when turning an approved slice into a claimable unit or selecting the next ready task.",
+    "lead": "work-order-engine",
+    "support": [],
+    "evidence": "Run the [factory check](../../../docs/factory.md) in ready mode."
+  },
+  {
+    "id": "requirements-traceability",
+    "request": "Trace acceptance to evidence for this venture when auditing coverage, changing a requirement or deciding whether a completed work order can close.",
+    "lead": "requirements-traceability",
+    "support": [],
+    "evidence": "Run the [factory check](../../../docs/factory.md) in verify mode against the actual tested SHA."
+  },
+  {
+    "id": "skill-policy-engine",
+    "request": "Select mandatory checks for this venture when classifying a proposed diff or applying risk-specific verification before review or merge.",
+    "lead": "skill-policy-engine",
+    "support": [],
+    "evidence": "Run verify mode and inspect each result."
+  },
+  {
+    "id": "project-knowledge-intelligence",
+    "request": "Find relevant project context for this venture when mapping unfamiliar dependencies, cross-repository impact or architecture before a broad change.",
+    "lead": "project-knowledge-intelligence",
+    "support": [],
+    "evidence": "Validate critical links against current source and a caller test."
+  },
+  {
+    "id": "feedback-to-work-order",
+    "request": "Triage product feedback for this venture when converting user reports, support tickets or telemetry into deduplicated proposals.",
+    "lead": "feedback-to-work-order",
+    "support": [],
+    "evidence": "Replay a duplicate and confirm one proposal."
+  },
+  {
+    "id": "model-routing-and-budget",
+    "request": "Choose a model within budget for this venture when assigning a model to a work order or deciding whether a retry or escalation is affordable.",
+    "lead": "model-routing-and-budget",
+    "support": [],
+    "evidence": "Test an exhausted budget and a prohibited provider."
+  },
+  {
+    "id": "factory-performance-review",
+    "request": "Review factory performance for this venture when comparing delivery quality, cost and customer outcomes across reporting periods.",
+    "lead": "factory-performance-review",
+    "support": [],
+    "evidence": "Reconcile a sample to PRs and billing."
+  },
+  {
+    "id": "agent-context-handoff",
+    "request": "Move this halfway-finished task to a different coding client.",
+    "lead": "agent-context-handoff",
+    "support": [],
+    "evidence": "From a clean checkout identify the owner, open criterion, last check and first safe action without chat."
+  },
+  {
+    "id": "prototype-and-compare",
+    "request": "Compare two job queues with the same retry workload before choosing one.",
+    "lead": "prototype-and-compare",
+    "support": [],
+    "evidence": "Repeat the decisive case from a fresh fixture."
+  },
+  {
+    "id": "architecture-drift-detection",
+    "request": "Check whether recent imports bypass the documented service boundary.",
+    "lead": "architecture-drift-detection",
+    "support": [],
+    "evidence": "Show an offending path and a permitted control."
+  },
+  {
+    "id": "decision-validation",
+    "request": "Our storage cost exceeded the ADR threshold for two months. Should we change providers?",
+    "lead": "decision-validation",
+    "support": [],
+    "evidence": "Recalculate the trigger from source evidence."
+  }
+]

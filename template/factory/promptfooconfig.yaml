@@ -1,0 +1,11 @@
+description: Compare work-order routing on synthetic inputs
+prompts:
+  - "Return only the lead skill slug for this work order. {{request}}"
+providers:
+  - echo
+tests:
+  - vars:
+      request: "Check a mobile checkout journey."
+    assert:
+      - type: contains
+        value: "mobile checkout"

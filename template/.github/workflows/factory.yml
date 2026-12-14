@@ -1,0 +1,24 @@
+name: DeveloperOS verification
+on: [pull_request, merge_group, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: DeveloperOS product verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 .agents/skills/skill-policy-engine/test_check.py
+      - run: python3 factory/test_runtime.py
+      - run: python3 factory/test_handoff.py
+      - run: python3 factory/test_freehand.py
+      - run: python3 factory/test_worker_tools.py
+      - run: python3 factory/test_venture.py
+      - run: python3 factory/test_capabilities.py
+      - name: Run product checks
+        run: |
+          test -s factory/verify.sh || { echo "::error::Add reviewed factory/verify.sh with real product checks before enabling merges"; exit 1; }
+          bash -euo pipefail factory/verify.sh

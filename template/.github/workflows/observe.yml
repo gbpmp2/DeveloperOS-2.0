@@ -1,0 +1,37 @@
+name: DeveloperOS observation
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+  issues: read
+concurrency:
+  group: factory-observe
+  cancel-in-progress: false
+jobs:
+  observe:
+    if: vars.FACTORY_OBSERVE == 'enabled' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Summarize labeled issue counts without reading issue bodies into prompts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for label in factory-feedback factory-ready factory-blocked; do
+            count=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=open&labels=$label&per_page=100" --jq '[.[] | select(.pull_request == null)] | length' | awk '{n+=$1} END {print n+0}')
+            echo "- $label $count" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Report approved aggregate venture data
+        if: vars.FACTORY_SCORECARD == 'enabled'
+        run: |
+          set -euo pipefail
+          if test -s factory/cohorts.json; then
+            python3 -I factory/scorecard.py factory/cohorts.json | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+          fi

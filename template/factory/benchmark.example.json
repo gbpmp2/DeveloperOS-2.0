@@ -1,0 +1,26 @@
+{
+  "baseline": [
+    {
+      "task": "invite flow",
+      "fixture": "fixture-a@1",
+      "attempts": 2,
+      "tokens": 8300,
+      "cost_micros": 18000,
+      "regressions": 0,
+      "accepted": true,
+      "evidence": "synthetic baseline"
+    }
+  ],
+  "candidate": [
+    {
+      "task": "invite flow",
+      "fixture": "fixture-a@1",
+      "attempts": 1,
+      "tokens": 6100,
+      "cost_micros": 14500,
+      "regressions": 0,
+      "accepted": true,
+      "evidence": "synthetic candidate"
+    }
+  ]
+}

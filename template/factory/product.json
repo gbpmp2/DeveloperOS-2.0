@@ -1,0 +1,21 @@
+{
+  "surface": "unconfigured",
+  "source": "src",
+  "url": "http://127.0.0.1:4173",
+  "maxLoadMs": 3000,
+  "journeys": [
+    {
+      "id": "activation",
+      "path": "/",
+      "keyboardTarget": "#start",
+      "visible": "#activated"
+    }
+  ],
+  "design": [
+    {
+      "selector": "body",
+      "property": "color",
+      "value": "rgb(21, 32, 51)"
+    }
+  ]
+}

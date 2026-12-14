@@ -1,0 +1,8 @@
+{
+  "production_credentials": false,
+  "auto_merge": false,
+  "self_approval": false,
+  "unrestricted_network": false,
+  "isolated_worker": true,
+  "timeout_minutes": 20
+}

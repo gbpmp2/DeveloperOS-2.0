@@ -1,0 +1,67 @@
+{
+  "remaining": {
+    "tokens": 5000,
+    "micros": 100000
+  },
+  "tasks": [
+    {
+      "order": {
+        "id": "WO-42",
+        "feedback": "FB-9",
+        "requirement": "REQ-4@2",
+        "blueprint": "BP-3",
+        "owner": "team-a",
+        "scope": [
+          "src/invites.py"
+        ],
+        "excluded": "Email delivery",
+        "rollback": "Disable invitations",
+        "dependencies": {
+          "WO-41": "verified"
+        },
+        "risks": [
+          "api",
+          "tenant"
+        ],
+        "criteria": {
+          "A1": "Owner can invite",
+          "A2": "Other tenant is denied"
+        },
+        "checks": {
+          "A1": "python -m unittest tests.invites.Owner",
+          "A2": "python -m unittest tests.invites.Denied"
+        },
+        "evidence": {}
+      },
+      "reviewer": "team-b",
+      "state": "approved",
+      "routing": {
+        "task": "unit-tests",
+        "policy": "synthetic",
+        "cap": {
+          "micros": 100000,
+          "tokens": 5000
+        },
+        "spent": {
+          "micros": 30000,
+          "tokens": 1000
+        },
+        "reserve": {
+          "micros": 10000,
+          "tokens": 500
+        },
+        "models": [
+          {
+            "id": "fixture-only",
+            "approved": true,
+            "evaluated": true,
+            "policy": "synthetic",
+            "task": "unit-tests",
+            "micros": 40000,
+            "tokens": 2000
+          }
+        ]
+      }
+    }
+  ]
+}

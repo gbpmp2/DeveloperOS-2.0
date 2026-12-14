@@ -1,0 +1,282 @@
+name: Verify DeveloperOS template
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  merge_group:
+  workflow_call:
+    inputs:
+      candidate:
+        required: true
+        type: string
+      weekly_pr:
+        required: true
+        type: string
+      changes:
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      launchers: ${{ steps.launchers.outcome }}
+      plugins: ${{ steps.plugins.outcome }}
+      updater: ${{ steps.updater.outcome }}
+      generation: ${{ steps.generation.outcome }}
+      catalog: ${{ steps.catalog.outcome }}
+      factory: ${{ steps.factory.outcome }}
+      policy: ${{ steps.policy.outcome }}
+      smoke: ${{ steps.smoke.outcome }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          persist-credentials: false
+      - name: Check launchers and account isolation
+        id: launchers
+        shell: pwsh
+        run: |
+          $env:USERPROFILE = $env:RUNNER_TEMP
+          ./scripts/Test-Setup.ps1
+      - name: Verify plugin pins and build TokenEconomizer
+        id: plugins
+        if: "!cancelled() && steps.checkout.outcome == 'success'"
+        shell: pwsh
+        run: |
+          $env:USERPROFILE = $env:RUNNER_TEMP
+          ./scripts/Test-Plugins.ps1 -Fetch
+      - name: Test update and reporting safeguards
+        id: updater
+        if: "!cancelled() && steps.checkout.outcome == 'success'"
+        run: python3 -B -m unittest discover -s scripts
+      - name: Generate a fresh product
+        id: generation
+        if: "!cancelled() && steps.checkout.outcome == 'success'"
+        shell: pwsh
+        run: |
+          $env:USERPROFILE = $env:RUNNER_TEMP
+          ./scripts/Initialize-Product.ps1 -Name TemplateCheck -Destination "$env:RUNNER_TEMP/product"
+      - name: Check generated skills, links and routing
+        id: catalog
+        if: "!cancelled() && steps.generation.outcome == 'success'"
+        run: python3 scripts/check_product.py "$RUNNER_TEMP/product"
+      - name: Test factory runtime, handoff, workers and FreeHand
+        id: factory
+        if: "!cancelled() && steps.generation.outcome == 'success'"
+        run: |
+          cd "$RUNNER_TEMP/product"
+          bash -n factory/run-freehand.sh
+          python3 -B -m unittest discover -s factory
+      - name: Test skill policy
+        id: policy
+        if: "!cancelled() && steps.generation.outcome == 'success'"
+        run: |
+          cd "$RUNNER_TEMP/product"
+          python3 -B .agents/skills/skill-policy-engine/test_check.py
+      - name: Exercise generated CLIs
+        id: smoke
+        if: "!cancelled() && steps.generation.outcome == 'success'"
+        run: |
+          cd "$RUNNER_TEMP/product"
+          python3 -B factory/context.py
+          python3 -B factory/handoff.py > /dev/null
+          python3 -B factory/route.py factory/route.example.json
+          python3 -B .agents/skills/skill-policy-engine/check.py ready .agents/skills/work-order-engine/example.json
+
+  workers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      gruntas: ${{ steps.gruntas.outcome }}
+      qmd: ${{ steps.qmd.outcome }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          persist-credentials: false
+      - name: Check Gruntas on Linux
+        id: gruntas
+        working-directory: template
+        run: |
+          python3 factory/worker_tools.py gruntas install
+          python3 factory/worker_tools.py gruntas version
+      - name: Verify QMD indexing and search
+        id: qmd
+        if: "!cancelled() && steps.checkout.outcome == 'success'"
+        working-directory: template
+        run: |
+          set -euo pipefail
+          python3 factory/worker_tools.py qmd install
+          python3 factory/worker_tools.py qmd index
+          python3 factory/worker_tools.py qmd search DeveloperOS | tee "$RUNNER_TEMP/results"
+          grep -q 'qmd://product-docs/' "$RUNNER_TEMP/results"
+
+  security_secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SCAN: secrets
+    steps: &security_steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify ${{ env.SCAN }}
+        run: bash template/factory/security.sh "$SCAN"
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: bash tests/venture/verify.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: browser-evidence
+          path: template/factory/quality/results/
+          if-no-files-found: ignore
+          retention-days: 5
+  integrations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          persist-credentials: false
+      - working-directory: template
+        run: |
+          set -euo pipefail
+          python3 factory/toolkit.py audit
+          python3 factory/capabilities.py
+          python3 factory/evidence.py benchmark factory/benchmark.example.json
+          python3 factory/evidence.py portfolio factory/portfolio.example.json
+          python3 factory/toolkit.py run rtk git status
+          python3 factory/toolkit.py run agent-browser --version
+          pipx run --spec serena-agent==2.1.0 serena --version
+          python3 factory/queue_plan.py factory/queue.example.json
+          sed -i 's/"auto_merge": false/"auto_merge": true/' factory/runtime.json
+          if bash factory/security.sh policy > "$RUNNER_TEMP/deny" 2>&1; then exit 1; fi
+          grep auto_merge "$RUNNER_TEMP/deny"
+          python3 -B -m unittest discover -s factory -p 'test_venture*.py'
+
+      - name: Test a credential-free offline worker
+        run: |
+          image=alpine@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+          docker pull "$image"
+          export FACTORY_PRIVATE_SENTINEL=synthetic
+          bash template/factory/sandbox.sh "$image" sh -ec 'test "$(id -u)" = 65534 && test -z "$FACTORY_PRIVATE_SENTINEL" && test -f template/AGENTS.md && test ! -e /sys/class/net/eth0'
+  adapters_python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GROUP: python
+    steps: &adapters_steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Exercise optional adapters on synthetic inputs
+        working-directory: template
+        env:
+          PROMPTFOO_DISABLE_TELEMETRY: '1'
+          STORYBOOK_DISABLE_TELEMETRY: '1'
+        run: |
+          set -euo pipefail
+          tool() { python3 factory/toolkit.py run "$@"; }
+          case "$GROUP" in
+            python)
+              python3 -m venv "$RUNNER_TEMP/venv"
+              source "$RUNNER_TEMP/venv/bin/activate"
+              pip install uv==0.11.7
+              for item in serena spec-kit graphify openviking; do
+                echo "$item"
+                tool "$item" --help > /dev/null
+              done ;;
+            node)
+              tool context7 --help
+              tool storybook --version
+              tool promptfoo eval -c factory/promptfooconfig.yaml --no-cache ;;
+            cli)
+              for item in gh-aw gh-aw-firewall scorecard; do
+                tool "$item" --help > /dev/null
+              done ;;
+          esac
+
+  security_workflows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SCAN: workflows
+    steps: *security_steps
+
+  security_policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SCAN: policy
+    steps: *security_steps
+
+  security_dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SCAN: dependencies
+    steps: *security_steps
+
+  adapters_node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GROUP: node
+    steps: *adapters_steps
+
+  adapters_cli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GROUP: cli
+    steps: *adapters_steps
+
+  report:
+    needs: [template, workers, security_secrets, security_workflows, security_policy,
+            security_dependencies, quality, integrations, adapters_python, adapters_node, adapters_cli]
+    if: always() && inputs.candidate != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+    steps:
+      # Run the reporter from the caller's trusted base, never the candidate.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Publish compatibility summary and commit status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.weekly_pr }}
+          TESTED_SHA: ${{ inputs.candidate }}
+          CHANGES: ${{ inputs.changes }}
+          RESULTS: ${{ toJSON(needs) }}
+        run: python3 -I scripts/weekly_report.py

@@ -1,0 +1,11 @@
+{
+  "superpowers": {
+    "repo": "obra/superpowers",
+    "version": "7.1.0",
+    "sha": "522986dabe61efd8bee711a6ffe30df679cf6195"
+  },
+  "TokenEconomizer": {
+    "repo": "microsoft/TokenEconomizer",
+    "sha": "7993da53b42288263e2837c96707a2fc30f90066"
+  }
+}

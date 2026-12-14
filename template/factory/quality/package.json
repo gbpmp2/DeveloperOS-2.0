@@ -1,0 +1,11 @@
+{
+  "name": "developer-os-quality",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "dependency-cruiser": "18.9.1",
+    "typescript": "5.9.3"
+  }
+}

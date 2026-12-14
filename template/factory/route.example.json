@@ -1,0 +1,27 @@
+{
+  "task": "unit-tests",
+  "policy": "synthetic",
+  "cap": {
+    "micros": 100000,
+    "tokens": 5000
+  },
+  "spent": {
+    "micros": 30000,
+    "tokens": 1000
+  },
+  "reserve": {
+    "micros": 10000,
+    "tokens": 500
+  },
+  "models": [
+    {
+      "id": "fixture-only",
+      "approved": true,
+      "evaluated": true,
+      "policy": "synthetic",
+      "task": "unit-tests",
+      "micros": 40000,
+      "tokens": 2000
+    }
+  ]
+}

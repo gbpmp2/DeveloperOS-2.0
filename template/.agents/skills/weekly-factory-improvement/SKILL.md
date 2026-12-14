@@ -1,0 +1,29 @@
+---
+name: weekly-factory-improvement
+description: Use when running a weekly review of recurring agent failures or costly verification steps.
+---
+
+# Improve the factory from evidence
+
+## Steps
+
+1. Read new failures, review corrections and rollout incidents since the last reviewed revision. Deduplicate against existing issues and exclude already-fixed cases.
+2. Pick one recurrent failure. Record baseline frequency and cost per successful task. Form a single hypothesis with a bounded change, success metric and rollback condition.
+3. Prefer a structural fix or blocking check. Change a skill only when the workflow itself needs correction. Compare the candidate against the baseline and held-out cases using the agent evaluation skill.
+4. Keep or revert based on the recorded result. Log the evidence, layer, decision and owner. Exit quietly on an unchanged input window.
+
+## Verification and handoff
+
+The new guard catches the old failure, unrelated acceptance cases still pass and a second review of the same evidence opens no duplicate item.
+
+## Source
+
+[Engineering reference](https://github.com/karpathy/autoresearch)
+
+## Related workflow
+
+When new evidence suggests structural debt, run [architecture drift detection](../architecture-drift-detection/SKILL.md) on the affected path. Prioritize observed failures and repeated maintenance costs. Link [lessons](../../../docs/lessons/README.md) and avoid reopening unchanged findings.
+
+## Product evidence
+
+Run the [scorecard](../../../docs/venture-factory.md) on a fixed cohort and inspect the most expensive failed attempt. Promote one recurring correction into CI or repository structure. Review the selected tool pin, maintenance cost and source diff. Stop when no verified improvement is available.

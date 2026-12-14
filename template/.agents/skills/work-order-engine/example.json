@@ -1,0 +1,28 @@
+{
+  "id": "WO-42",
+  "feedback": "FB-9",
+  "requirement": "REQ-4@2",
+  "blueprint": "BP-3",
+  "owner": "team-a",
+  "scope": [
+    "src/invites.py"
+  ],
+  "excluded": "Email delivery",
+  "rollback": "Disable invitations",
+  "dependencies": {
+    "WO-41": "verified"
+  },
+  "risks": [
+    "api",
+    "tenant"
+  ],
+  "criteria": {
+    "A1": "Owner can invite",
+    "A2": "Other tenant is denied"
+  },
+  "checks": {
+    "A1": "python -m unittest tests.invites.Owner",
+    "A2": "python -m unittest tests.invites.Denied"
+  },
+  "evidence": {}
+}

@@ -1,0 +1,53 @@
+{
+  "currency": "USD",
+  "period": "synthetic quarter",
+  "budget_cents": 65000,
+  "ventures": [
+    {
+      "product": "Demo trial",
+      "owner": "Demo product lead",
+      "evidence": "synthetic fixture only",
+      "buyer": "Studio owner",
+      "pain": "Weekly handoff costs three hours",
+      "alternative": "Manual spreadsheet",
+      "switch_reason": "Reusable approvals",
+      "channel": "Partner demos",
+      "offer": "Monthly paid trial",
+      "first_100": "Ten partners with ten qualified prospects each",
+      "smallest_pilot": "One approved handoff",
+      "stop_rule": "Revisit after two failed cohorts",
+      "window": "30 days after purchase",
+      "window_complete": true,
+      "paid": 10,
+      "retained": 8,
+      "min_paid": 10,
+      "min_retention_percent": 75,
+      "spent_cents": 24000,
+      "cap_cents": 30000,
+      "security_open": 0
+    },
+    {
+      "product": "Demo enterprise",
+      "owner": "Demo sales lead",
+      "evidence": "synthetic fixture only",
+      "buyer": "Operations director",
+      "pain": "Weekly handoff costs three hours",
+      "alternative": "Manual spreadsheet",
+      "switch_reason": "Reusable approvals",
+      "channel": "Direct introductions",
+      "offer": "Paid implementation pilot",
+      "first_100": "Ten partners with ten qualified prospects each",
+      "smallest_pilot": "One approved handoff",
+      "stop_rule": "Revisit after two failed cohorts",
+      "window": "90 days after purchase",
+      "window_complete": true,
+      "paid": 4,
+      "retained": 3,
+      "min_paid": 4,
+      "min_retention_percent": 75,
+      "spent_cents": 28000,
+      "cap_cents": 30000,
+      "security_open": 0
+    }
+  ]
+}

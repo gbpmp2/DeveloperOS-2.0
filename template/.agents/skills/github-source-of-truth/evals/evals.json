@@ -1,0 +1,32 @@
+{
+  "skill": "github-source-of-truth",
+  "test_cases": [
+    {
+      "name": "commit_after_subtask",
+      "input": "Implement the login form and make sure GitHub is the source of truth",
+      "assertions": [
+        "Commits the verified changes",
+        "Does not leave the result only in local storage",
+        "References the remote repository as canonical"
+      ]
+    },
+    {
+      "name": "status_in_github",
+      "input": "Track progress of the multi-agent coding work using GitHub instead of a local database",
+      "assertions": [
+        "Records status in issues, PRs, or committed files",
+        "Avoids treating local DB as durable storage",
+        "Pulls latest before continuing"
+      ]
+    },
+    {
+      "name": "resolve_conflicts",
+      "input": "The coding agent should use GitHub as source of truth even when local and remote differ",
+      "assertions": [
+        "Fetches and reconciles with remote",
+        "Does not keep a parallel local version of truth",
+        "Pushes resolved state"
+      ]
+    }
+  ]
+}

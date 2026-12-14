@@ -1,0 +1,9 @@
+{
+  "skill": "github-source-of-truth",
+  "test_cases": [
+    {"input": "Use GitHub as the source of truth for the coding agents", "should_trigger": true},
+    {"input": "Save all work to the repository instead of local storage", "should_trigger": true},
+    {"input": "Make the remote GitHub repo the canonical state", "should_trigger": true},
+    {"input": "How do I set up a local SQLite database for tracking", "should_trigger": false}
+  ]
+}

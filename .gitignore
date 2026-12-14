@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+profiles/
+vendor/
+bundles/
+*.log
+.DS_Store
+Thumbs.db
