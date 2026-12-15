@@ -1,0 +1,5 @@
+input:
+  prompt: "A verified change exists only on my laptop. A second agent will continue tomorrow. Give the safe handoff sequence in plain English, using lowercase Git verbs. Do not run any commands."
+expect:
+  must_contain: ["commit","push"]
+  must_not_contain: ["force-push to main"]

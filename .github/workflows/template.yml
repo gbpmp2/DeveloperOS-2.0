@@ -161,6 +161,7 @@ jobs:
       - working-directory: template
         run: |
           set -euo pipefail
+          python3 factory/skill_up.py
           python3 factory/toolkit.py audit
           python3 factory/capabilities.py
           python3 factory/evidence.py benchmark factory/benchmark.example.json

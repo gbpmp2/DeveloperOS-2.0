@@ -31,3 +31,7 @@ Use the [Microsoft FreeHand trial](../../../docs/freehand.md) to compare a minim
 Use a fixed set of small fixes, architecture tasks, browser tasks and authorization tests. Keep prompts, model version and fixtures reproducible. Compare real run totals with `python factory/scorecard.py cohorts.json --compare`. Require preserved acceptance, isolation and regression quality. Review raw evidence and uncertainty before promotion. Use Promptfoo for approved local evaluation only.
 
 Run `python factory/evidence.py benchmark trials.json` on [matched tasks](../../../factory/benchmark.example.json). Use one row per task and fixture revision per variant. Include all attempts, reviewer tokens and cost in millionths of the same currency. Review lost cases even when total acceptance is unchanged. A passing fixture does not demonstrate savings on customer work.
+
+## Skill evaluation
+
+Run [Skill-Up](../../../docs/skill-up.md) for skill changes. Validate and preview the cases first. Compare live reports only in an approved disposable environment.

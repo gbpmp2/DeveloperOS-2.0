@@ -1,4 +1,12 @@
 {
+  "skill-up": {
+    "url": "https://github.com/alibaba/skill-up/releases/download/v0.17.0/skill-up_0.17.0_linux_amd64.tar.gz",
+    "sha256": "efcf794f31fef31acfd28ed1ad7d5e9b93f0b55365860de20f2b17507aaf5e95",
+    "windows": {
+      "url": "https://github.com/alibaba/skill-up/releases/download/v0.17.0/skill-up_0.17.0_windows_amd64.zip",
+      "sha256": "93f747ad5bdfc6723446921150be6ea25b7f7b84cbbfacad4a0b759670c27096"
+    }
+  },
   "rtk": {
     "url": "https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-oss-x86_64-unknown-linux-musl.tar.gz",
     "sha256": "e24a74d05cc66fe7e4eaa31421198314bbb68ad434570141808c58ee2bf4035a"

@@ -12,6 +12,7 @@ import sys
 import tarfile
 import tempfile
 import urllib.request
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 CACHE = Path(os.environ.get("DEVELOPEROS_TOOLS", Path.home()/".developeros"/"tools")).resolve()
@@ -65,7 +66,10 @@ def digest(path):
 
 def install(name):
     pin = TOOLS[name]
-    if platform.system() != "Linux" or platform.machine() != "x86_64":
+    if platform.system() == "Windows" and platform.machine().lower() in ("amd64", "x86_64") and "windows" in pin:
+        pin = pin["windows"]
+        name += ".exe"
+    elif platform.system() != "Linux" or platform.machine() != "x86_64":
         raise ValueError("Use Linux x86-64 or WSL for the reviewed binaries")
     if not pin["url"].startswith("https://github.com/") or not re.fullmatch("[a-f0-9]{64}", pin["sha256"]):
         raise ValueError("Invalid release pin")
@@ -80,7 +84,14 @@ def install(name):
                 shutil.copyfileobj(src, dest)
             if digest(package) != pin["sha256"]:
                 raise ValueError("Release hash mismatch")
-            if pin["url"].endswith(".tar.gz"):
+            if pin["url"].endswith(".zip"):
+                with zipfile.ZipFile(package) as archive:
+                    members = [m for m in archive.infolist() if not m.is_dir() and Path(m.filename).name == name]
+                    if len(members) != 1:
+                        raise ValueError(f"Unexpected archive layout for {name}")
+                    with archive.open(members[0]) as src, (stage/name).open("wb") as dest:
+                        shutil.copyfileobj(src, dest)
+            elif pin["url"].endswith(".tar.gz"):
                 with tarfile.open(package, "r:gz") as archive:
                     matches = [m for m in archive if m.isfile() and
                                Path(m.name).name in {name, "rtk-oss" if name == "rtk" else name}]

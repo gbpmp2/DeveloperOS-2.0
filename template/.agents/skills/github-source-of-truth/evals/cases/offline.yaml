@@ -1,0 +1,5 @@
+input:
+  prompt: "A push failed because the network is down. Reply with only REMOTE_SAVED or LOCAL_ONLY to classify this new commit."
+expect:
+  must_contain: ["LOCAL_ONLY"]
+  must_not_contain: ["REMOTE_SAVED"]
