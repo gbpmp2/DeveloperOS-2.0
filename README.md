@@ -140,3 +140,7 @@ preserved. Additional orchestration apps and paid services are optional.
 Use the [capability map](template/docs/capabilities.md) to find the eight operating areas and twelve named workflows. In a generated product, run `python factory/capabilities.py` for the complete index or add a name to get one workflow and its verification entry point.
 
 Start with the [generated product guide](template/docs/venture-factory.md). The template adds selective tool and skill retrieval, isolated work planning, security and visual regression checks, and a [venture scorecard](template/docs/venture-register.md). New products must configure the source root, product checks and surface before adoption. The demo is synthetic. Review new tool pins and all releases manually.
+
+## Skill evaluation
+
+From `template/`, run `python factory/skill_up.py` to validate and preview the [Alibaba Skill-Up suites](template/docs/skill-up.md) without calling a model.

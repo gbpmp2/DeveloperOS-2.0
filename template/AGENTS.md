@@ -79,3 +79,7 @@ Before unattended execution follow [product activation](docs/autonomy.md). Requi
 ## Product decisions and transfer
 
 Use [DOMAIN.md](DOMAIN.md) for business terms and the [requirements guide](docs/requirements/README.md) for unresolved rules. Link [numbered decisions](docs/decisions/README.md) when a technical choice has lasting consequences. For a change of owner or parallel investigation, use [task handoff](.agents/skills/agent-context-handoff/SKILL.md). Review both notes for sensitive data before committing. The export filters common secrets only.
+
+## Skill evaluation
+
+When editing a skill, follow the [Skill-Up evaluation guide](docs/skill-up.md). Run `python factory/skill_up.py` before handoff. Live trials require a separate opt-in.

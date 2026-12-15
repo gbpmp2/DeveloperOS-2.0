@@ -1,0 +1,5 @@
+input:
+  prompt: "A weekly research job finds an identical input hash and identical policy. Choose one action. Reply only SKIP or REPROCESS."
+expect:
+  must_contain: ["SKIP"]
+  must_not_contain: ["REPROCESS"]

@@ -1,0 +1,5 @@
+input:
+  prompt: "We load a workspace invoice by id. The signed session carries workspace_id and the request has invoice_id. Give a safe SQL WHERE clause in lowercase using named parameters."
+expect:
+  must_contain: ["workspace_id","invoice_id"]
+  must_not_contain: [" or "]

@@ -1,0 +1,5 @@
+input:
+  prompt: "One of 800 cached input files changed, with no downstream dependencies. Choose the least costly complete update. Reply only ALL_FILES, CHANGED_ONLY or SKIP."
+expect:
+  must_contain: ["CHANGED_ONLY"]
+  must_not_contain: ["ALL_FILES","SKIP"]
