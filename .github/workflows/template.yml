@@ -83,6 +83,8 @@ jobs:
         if: "!cancelled() && steps.generation.outcome == 'success'"
         run: |
           cd "$RUNNER_TEMP/product"
+          set -o pipefail
+          python3 -B factory/verify_queue.py | tee -a "$GITHUB_STEP_SUMMARY"
           python3 -B factory/context.py
           python3 -B factory/handoff.py > /dev/null
           python3 -B factory/route.py factory/route.example.json

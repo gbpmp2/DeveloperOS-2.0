@@ -14,7 +14,7 @@ For broad requirements, use [From requirement to verified changes](.agents/skill
 ## Commands
 Read package.json and the lockfile and write the exact install, development,
 test, typecheck, lint (if present), and build commands here once an app exists.
-This template alone contains no application or executable test suite.
+Run `python3 -B -m unittest discover -s factory` on Linux or WSL for the full factory suite. On native Windows run `python -B factory/verify_queue.py` for queue checks. See the [queue verification map](docs/queue-evidence.md) for scheduling changes. Configure application tests separately.
 
 For clean-checkout setup use [Reproduce a product environment](.agents/skills/reproducible-environments/SKILL.md). For deployment boundaries and capacity decisions use [Document product architecture](.agents/skills/product-architecture/SKILL.md). Link the product's verified environment and architecture guides here as they are created.
 

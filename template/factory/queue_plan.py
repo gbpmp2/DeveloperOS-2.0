@@ -1,22 +1,11 @@
 """Plan disjoint execution from an owner-approved snapshot. Does not claim or launch work."""
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 import sys
 from route import route
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/".agents/skills/skill-policy-engine"))
-from check import check, unique
-
-
-def paths(scope):
-    result = []
-    for item in scope:
-        path = PurePosixPath(item.lower())
-        if (path.is_absolute() or not path.parts or ".." in path.parts
-                or any(c in item for c in "\\:*?[]")):
-            raise ValueError("Expected explicit repository-relative paths")
-        result.append(path)
-    return result
+from check import check, unique, writer_scope
 
 
 def plan(queue):
@@ -31,7 +20,7 @@ def plan(queue):
             raise ValueError("Duplicate order")
         seen.add(order["id"])
         if task["state"] == "claimed":
-            busy.extend(paths(order["scope"]))
+            busy.extend(writer_scope(order))
             owners.add(order["owner"].strip().casefold())
             claimed += 1
     for task in queue["tasks"]:
@@ -39,7 +28,7 @@ def plan(queue):
             continue
         order = task["order"]
         required = check(order, "ready", None)
-        scope = paths(order["scope"])
+        scope = writer_scope(order)
         if order["owner"].strip().casefold() in owners or any(x == y or x in y.parents or y in x.parents
                                            for x in scope for y in busy):
             continue

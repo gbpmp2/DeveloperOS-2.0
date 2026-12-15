@@ -9,6 +9,11 @@ SHA = "a" * 40
 
 
 class FactoryTest(unittest.TestCase):
+    def test_scope_rejected_before_scheduling(self):
+        for path in ("../escape", "src.", "src /file", "src/*", "/root"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                check(dict(self.order, scope=[path]), "ready", None)
+
     def setUp(self):
         self.order = json.loads((ROOT / "work-order-engine/example.json").read_text())
         self.keys = check(self.order, "ready", None)
