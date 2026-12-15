@@ -1,0 +1,131 @@
+{
+  "currency": "USD",
+  "rate_source": "Illustrative synthetic prices only",
+  "rates": {
+    "fixture": {
+      "uncached": 2000,
+      "cached": 200,
+      "output": 8000
+    }
+  },
+  "baseline": [
+    {
+      "task": "inspect patch",
+      "fixture": "diff-v1",
+      "evidence": "synthetic",
+      "accepted": true,
+      "regressions": 0,
+      "latency_ms": 1200,
+      "requests": [
+        {
+          "id": "baseline0",
+          "agent": "worker",
+          "model": "fixture",
+          "static_input": 500,
+          "usage": {
+            "instructions": {
+              "uncached": 0,
+              "cached": 500,
+              "output": 0
+            },
+            "diff": {
+              "uncached": 2000,
+              "cached": 0,
+              "output": 100
+            }
+          },
+          "tools": [
+            {
+              "name": "git",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "id": "baseline1",
+          "agent": "reviewer",
+          "model": "fixture",
+          "static_input": 500,
+          "usage": {
+            "instructions": {
+              "uncached": 0,
+              "cached": 500,
+              "output": 0
+            },
+            "review": {
+              "uncached": 100,
+              "cached": 0,
+              "output": 100
+            }
+          },
+          "tools": [
+            {
+              "name": "test",
+              "ok": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "candidate": [
+    {
+      "task": "inspect patch",
+      "fixture": "diff-v1",
+      "evidence": "synthetic",
+      "accepted": true,
+      "regressions": 0,
+      "latency_ms": 1200,
+      "requests": [
+        {
+          "id": "candidate0",
+          "agent": "worker",
+          "model": "fixture",
+          "static_input": 500,
+          "usage": {
+            "instructions": {
+              "uncached": 0,
+              "cached": 500,
+              "output": 0
+            },
+            "diff": {
+              "uncached": 400,
+              "cached": 0,
+              "output": 100
+            }
+          },
+          "tools": [
+            {
+              "name": "git",
+              "ok": true
+            }
+          ]
+        },
+        {
+          "id": "candidate1",
+          "agent": "reviewer",
+          "model": "fixture",
+          "static_input": 500,
+          "usage": {
+            "instructions": {
+              "uncached": 0,
+              "cached": 500,
+              "output": 0
+            },
+            "review": {
+              "uncached": 100,
+              "cached": 0,
+              "output": 100
+            }
+          },
+          "tools": [
+            {
+              "name": "test",
+              "ok": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
