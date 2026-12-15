@@ -33,12 +33,12 @@ Keep skills and prompts short and specific so repeated runs stay cheap and relia
 
 ## Sources
 
-- [Anthropic Skill Creator format and evaluation reference](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0
-
-skills/skill-creator/SKILL.md/skills/skill-creator/SKILL.md)
+- [Anthropic Skill Creator format and evaluation reference](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/skill-creator/SKILL.md)
 
 ## Product evidence
 
 Try `python factory/toolkit.py run rtk git status` for short observations. Preserve full failing logs for verification. Use QMD for docs, Serena for symbols, and Agent Browser for compact UI snapshots. Compare a matched benchmark with and without one tool. Charge retries and reviewer tokens to the accepted feature.
 
 Run `python factory/evidence.py benchmark trials.json` on [matched tasks](../../../factory/benchmark.example.json). Use one row per task and fixture revision per variant. Include all attempts, reviewer tokens and cost in millionths of the same currency. Review lost cases even when total acceptance is unchanged. A passing fixture does not demonstrate savings on customer work.
+
+For request-level exports, use the [cost and quality comparison](../../../docs/harness-cost.md). Test large diffs with `python factory/context.py --patch-file` and check whether follow-up reads erase the benefit.
