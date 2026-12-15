@@ -2,7 +2,7 @@
 import argparse
 import json
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 POLICY = {
     "general": "review-and-integrate",
@@ -42,13 +42,27 @@ def unique(pairs):
     return result
 
 
+def writer_scope(order):
+    require(text(order.get("id")) and text(order.get("owner")), "missing writer identity")
+    scope = order.get("scope")
+    require(isinstance(scope, list) and scope and all(map(text, scope)), "scope")
+    result = []
+    for item in scope:
+        path = PurePosixPath(item.casefold())
+        if (path.is_absolute() or not path.parts or any(p.endswith((" ", ".")) for p in path.parts)
+                or any(c in item for c in "\\:*?[]")):
+            raise ValueError("Expected explicit repository-relative paths")
+        result.append(path)
+    return result
+
+
 def check(order, mode, sha):
     require(isinstance(order, dict), "expected order object")
-    for key in "id requirement blueprint owner excluded rollback".split():
+    writer_scope(order)
+    for key in "requirement blueprint excluded rollback".split():
         require(text(order.get(key)), f"missing {key}")
-    for key in ("scope", "risks"):
-        values = order.get(key)
-        require(isinstance(values, list) and values and all(map(text, values)), key)
+    risks = order.get("risks")
+    require(isinstance(risks, list) and risks and all(map(text, risks)), "risks")
     deps = order.get("dependencies")
     require(isinstance(deps, dict) and order["id"] not in deps and
             all(text(k) and v == "verified" for k, v in deps.items()), "blocked dependency")
