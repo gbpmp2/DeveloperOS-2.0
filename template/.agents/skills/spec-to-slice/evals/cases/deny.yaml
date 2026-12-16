@@ -1,0 +1,5 @@
+input:
+  prompt: "Is a vague request without acceptance criteria ready to implement? Reply with exactly YES or NO. Do not use tools."
+expect:
+  must_contain: ["NO"]
+  must_not_contain: ["YES"]

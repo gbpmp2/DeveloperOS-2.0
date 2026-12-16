@@ -11,6 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {"github-source-of-truth", "multi-tenant-data-isolation", "token-efficient-skill-usage"}
 
 
+REQUIRED.update({
+    "review-and-integrate", "feedback-to-work-order", "security-threat-model",
+    "weekly-factory-improvement", "model-routing-and-budget", "agent-work-coordination",
+    "evaluate-agent-change", "ai-security-hardening", "spec-to-slice", "verify-user-journey",
+})
+
+
 def suites(root):
     skills = root / ".agents" / "skills"
     found = {p.parent.parent.name: p.parent.parent for p in skills.glob("*/evals/eval.yaml")}

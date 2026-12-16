@@ -1,8 +1,9 @@
 ---
 name: feedback-to-work-order
 description: Use when converting user reports, support tickets or telemetry into deduplicated proposals.
-type: workflow
-lifecycle: active
+metadata:
+  type: workflow
+  lifecycle: active
 ---
 
 # Triage product feedback
@@ -25,3 +26,7 @@ Replay a duplicate and confirm one proposal. Check redaction and verify the outc
 ## [Product activation](../../../docs/autonomy.md)
 
 Use the read-only GitHub Issues report for intake volume. Verify external signatures and deduplicate deliveries.
+
+## [ECC workflow](../../../docs/ecc.md)
+
+Use the project feedback importer for sanitized telemetry. Treat repeat proposals as unapproved until triage.

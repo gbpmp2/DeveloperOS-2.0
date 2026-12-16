@@ -4,6 +4,14 @@ A GitHub template for building SaaS products with coding agents. Start with the
 [product setup guide](template/docs/venture-factory.md) and use the
 [capability map](template/docs/capabilities.md) to choose a workflow and its checks.
 
+## ECC integration
+
+See the [selective ECC guide](template/docs/ecc.md). Run
+`pwsh -NoProfile -File scripts/Test-DeveloperOSHealth.ps1` from the repository.
+Add `-Live` for installed CLI versions, Superpowers status and GitHub checks.
+The health test generates a disposable product. Use `-VerifySession` on
+Start-Agent.ps1 for optional workspace checks.
+
 ## Windows setup
 
 Run the examples from the root of your local clone. Replace the example product path

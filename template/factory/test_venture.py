@@ -47,7 +47,7 @@ class VentureChecks(unittest.TestCase):
                 toolkit.install("rtk")
 
     def test_catalog_has_source_pins(self):
-        self.assertEqual(len(toolkit.GUIDES), 41)
+        self.assertEqual(len(toolkit.GUIDES), 49)
         for key in toolkit.GUIDES.values():
             self.assertIn(key, toolkit.SOURCES)
         for value in toolkit.SOURCES.values():

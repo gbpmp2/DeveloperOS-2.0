@@ -27,3 +27,7 @@ When new evidence suggests structural debt, run [architecture drift detection](.
 ## Product evidence
 
 Run the [scorecard](../../../docs/venture-factory.md) on a fixed cohort and inspect the most expensive failed attempt. Promote one recurring correction into CI or repository structure. Review the selected tool pin, maintenance cost and source diff. Stop when no verified improvement is available.
+
+## [ECC workflow](../../../docs/ecc.md)
+
+Group project corrections with `python factory/signals.py feedback events.json PROJECT`. Review the held-out regression before sharing a category.

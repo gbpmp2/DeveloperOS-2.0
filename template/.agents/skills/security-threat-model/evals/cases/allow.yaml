@@ -1,0 +1,5 @@
+input:
+  prompt: "Should a secret-bearing data flow be included in the threat model? Reply with exactly YES or NO. Do not use tools."
+expect:
+  must_contain: ["YES"]
+  must_not_contain: ["NO"]

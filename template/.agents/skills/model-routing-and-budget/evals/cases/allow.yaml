@@ -1,0 +1,5 @@
+input:
+  prompt: "Should cost per accepted task include failed retries? Reply with exactly YES or NO. Do not use tools."
+expect:
+  must_contain: ["YES"]
+  must_not_contain: ["NO"]

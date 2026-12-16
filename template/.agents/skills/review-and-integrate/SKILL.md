@@ -24,3 +24,7 @@ Before integration confirm [task ownership](../agent-work-coordination/SKILL.md)
 ## [Product activation](../../../docs/autonomy.md)
 
 Before an authorized main merge, bind approval to the reviewed SHA and verify the resulting main revision.
+
+## [ECC workflow](../../../docs/ecc.md)
+
+Use `python factory/signals.py review review.json SHA` with the reviewed commit and independently confirm the reviewer in GitHub.

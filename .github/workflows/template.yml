@@ -164,6 +164,11 @@ jobs:
       - working-directory: template
         run: |
           set -euo pipefail
+          python3 -B factory/ecc.py health
+          python3 -B factory/ecc.py audit
+          npm ci --prefix factory/shield --ignore-scripts --no-fund --no-audit
+          npm audit --prefix factory/shield --audit-level=high
+          python3 -B factory/ecc.py shield
           python3 factory/skill_up.py
           python3 factory/toolkit.py audit
           python3 factory/capabilities.py

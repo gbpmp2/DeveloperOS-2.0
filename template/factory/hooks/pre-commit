@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+git diff --cached --check
+python3 -B factory/ecc.py staged
