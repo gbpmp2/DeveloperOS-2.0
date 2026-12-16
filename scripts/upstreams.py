@@ -69,10 +69,23 @@ def release(repo):
     return data["tag_name"][1:], data
 
 
-def update(write):
+def selected_release(repo, name, versions):
+    if versions is None:
+        return release(repo)
+    version = versions[name]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        raise ValueError("Invalid selected version")
+    tag = "v" + version
+    data = api(repo + "/releases/tags/" + tag)
+    if data["tag_name"] != tag or data["draft"] or data["prerelease"]:
+        raise ValueError("Expected a published stable release")
+    return version, data
+
+
+def update(write, versions=None):
     pins = json.loads(PINS.read_text())
     sp = pins["superpowers"]
-    version, _ = release(sp["repo"])
+    version, _ = selected_release(sp["repo"], "superpowers", versions)
     sha = revision(sp["repo"], "refs/tags/v" + version)
     if version == sp["version"] and sha != sp["sha"]:
         raise ValueError("Superpowers release tag moved. Review upstream.")
@@ -81,6 +94,14 @@ def update(write):
         sp.update(version=version, sha=sha)
     te = pins["TokenEconomizer"]
     head = revision(te["repo"])
+    if versions is not None and versions["TokenEconomizer"] != head:
+        selected = versions["TokenEconomizer"]
+        if not re.fullmatch("[0-9a-f]{40}", selected):
+            raise ValueError("Invalid TokenEconomizer revision")
+        info = api(f"{te['repo']}/compare/{selected}...{head}")
+        if info["status"] != "ahead" or info["merge_base_commit"]["sha"] != selected:
+            raise ValueError("TokenEconomizer revision outside upstream history")
+        head = selected
     if head != te["sha"]:
         print(f"- Review [TokenEconomizer changes](https://github.com/{te['repo']}/compare/{te['sha']}...{head})")
         te["sha"] = head
@@ -89,7 +110,7 @@ def update(write):
     docs = guide.read_text()
     for tool, repo in (("QMD", "tobi/qmd"), ("GRUNTAS", "gruntas/gruntas")):
         old = re.search(rf'^{tool} = "([\d.]+)"', code, re.M)[1]
-        new, data = release(repo)
+        new, data = selected_release(repo, tool, versions)
         if old == new:
             continue
         if tool == "GRUNTAS":
