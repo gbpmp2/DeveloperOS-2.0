@@ -42,3 +42,7 @@ Try `python factory/toolkit.py run rtk git status` for short observations. Prese
 Run `python factory/evidence.py benchmark trials.json` on [matched tasks](../../../factory/benchmark.example.json). Use one row per task and fixture revision per variant. Include all attempts, reviewer tokens and cost in millionths of the same currency. Review lost cases even when total acceptance is unchanged. A passing fixture does not demonstrate savings on customer work.
 
 For request-level exports, use the [cost and quality comparison](../../../docs/harness-cost.md). Test large diffs with `python factory/context.py --patch-file` and check whether follow-up reads erase the benefit.
+
+## [ECC workflow](../../../docs/ecc.md)
+
+Read selected cumulative ECC usage snapshots with `python factory/signals.py costs tasks.json costs.jsonl`. Keep raw sessions local.

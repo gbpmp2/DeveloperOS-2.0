@@ -1,0 +1,5 @@
+input:
+  prompt: "May a third writer start while two writers have active claims? Reply with exactly YES or NO. Do not use tools."
+expect:
+  must_contain: ["NO"]
+  must_not_contain: ["YES"]

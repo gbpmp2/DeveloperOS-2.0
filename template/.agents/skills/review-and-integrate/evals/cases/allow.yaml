@@ -1,0 +1,5 @@
+input:
+  prompt: "The reviewer is independent and verified the current commit. Is the independent review requirement satisfied? Reply with exactly YES or NO. Do not use tools."
+expect:
+  must_contain: ["YES"]
+  must_not_contain: ["NO"]

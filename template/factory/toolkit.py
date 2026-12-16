@@ -43,6 +43,10 @@ for section, names in {
 }.items():
     for slug in names.split():
         EXTERNAL[slug] = ("mattpocock/skills", f"skills/{section}/{slug}")
+ECC = "affaan-m/ECC"
+for name in ("continuous-learning-v2 context-budget cost-tracking security-scan "
+             "mcp-dependency-review search-first eval-harness verification-loop").split():
+    EXTERNAL[name] = (ECC, "skills/" + name)
 GUIDES.update({key: repo for key, (repo, _) in EXTERNAL.items()})
 
 

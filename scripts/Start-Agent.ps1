@@ -5,6 +5,7 @@ param(
     [ValidateSet('default', 'work', 'personal')][string] $Account = 'default',
     [Parameter(Mandatory)][string] $Workspace,
     [string[]] $CliArguments = @(),
+    [switch] $VerifySession,
     [switch] $CheckOnly
 )
 $ErrorActionPreference = 'Stop'
@@ -62,9 +63,21 @@ try {
     throw 'Another Developer OS session is using this worktree. Choose a separate workspace.'
 }
 try {
+    if ($VerifySession) {
+        python -B "$PSScriptRoot/../template/factory/ecc.py" scan --checkout $workspacePath
+        if ($LASTEXITCODE) { throw 'Agent configuration review required' }
+        git -C $workspacePath status -sb
+    }
     $process = [Diagnostics.Process]::Start($start)
     $process.WaitForExit()
     $exitCode = $process.ExitCode
+    if ($VerifySession) {
+        git -C $workspacePath status -sb
+        git -C $workspacePath diff --check HEAD
+        if ($LASTEXITCODE -and !$exitCode) { $exitCode = 1 }
+        python -B "$PSScriptRoot/../template/factory/ecc.py" scan --checkout $workspacePath
+        if ($LASTEXITCODE -and !$exitCode) { $exitCode = 1 }
+    }
 } finally {
     $workspaceLock.Dispose()
 }

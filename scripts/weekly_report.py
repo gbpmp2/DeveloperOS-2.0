@@ -27,7 +27,7 @@ JOB_CHECKS = {
     "security_policy": "Conftest worker policy",
     "security_dependencies": "OSV dependency scan",
     "quality": "Desktop and mobile UI, accessibility, design and architecture",
-    "integrations": "Skill-Up validation and dry runs, external guides, agent tools, queue and isolated worker",
+    "integrations": "ECC references, AgentShield, MCP configuration, Skill-Up dry runs, external guides, agent tools, queue and isolated worker",
     "adapters_python": "Serena, Spec Kit, Graphify and OpenViking CLI checks",
     "adapters_node": "Context7, Storybook and Promptfoo smoke tests",
     "adapters_cli": "GitHub Agentic Workflows, firewall and OpenSSF CLI checks",

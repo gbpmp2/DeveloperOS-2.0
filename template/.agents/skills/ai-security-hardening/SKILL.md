@@ -41,3 +41,7 @@ security/secrets/gcp-secret-manager/SKILL.md/security/ai/ai-security-hardening/S
 ## Product evidence
 
 Run `bash factory/security.sh workflows` and `bash factory/security.sh policy`. Keep PR-written code isolated from privileged jobs. Review outbound destinations, actor permissions and external tool content before enabling supervised workers. Keep no production credentials in agent jobs.
+
+## [ECC workflow](../../../docs/ecc.md)
+
+Run `python factory/ecc.py scan` and the locked AgentShield check on agent configuration changes.

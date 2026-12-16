@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+python3 -B factory/ecc.py health
+python3 -B factory/verify_queue.py
+python3 -B -m unittest discover -s factory -p test_ecc.py

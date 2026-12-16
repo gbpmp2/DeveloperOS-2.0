@@ -30,3 +30,7 @@ Before splitting, check the [discovery record](../../../docs/requirements/README
 ## Product evidence
 
 For unresolved requirements consult one Matt Pocock guide using [the pinned sources](../../../docs/venture-factory.md). Use grill-with-docs for terminology and decisions, domain-modeling for invariants, to-spec for acceptance criteria and to-tickets for small work orders. Link any Spec Kit output to the existing requirement ID. Preserve one queue.
+
+## [ECC workflow](../../../docs/ecc.md)
+
+Check existing implementations and supported dependencies with `python factory/toolkit.py guide search-first` before proposing a new abstraction.

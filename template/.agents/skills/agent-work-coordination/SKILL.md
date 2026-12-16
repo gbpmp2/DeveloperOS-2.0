@@ -1,8 +1,9 @@
 ---
 name: agent-work-coordination
 description: Use when multiple agents or computers share a backlog, transfer a task or encounter an abandoned claim.
-type: workflow
-lifecycle: active
+metadata:
+  type: workflow
+  lifecycle: active
 ---
 
 # Coordinate work across machines
@@ -24,3 +25,7 @@ For multi-host execution see the optional [Gruntas pilot](../../../docs/worker-t
 ## Product evidence
 
 Use `python factory/queue_plan.py queue.json` on an approved snapshot. Confirm GitHub ownership again before executing. The planner filters collisions, budgets and prerequisites and assigns at most two disjoint writers. It does not acquire a lease. Keep the orchestrator, feature owners and independent reviewer distinct.
+
+## [ECC workflow](../../../docs/ecc.md)
+
+Run `python factory/ecc.py route AREA` to select one specialist reference and the relevant language rules.
