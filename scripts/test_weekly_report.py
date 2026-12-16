@@ -10,7 +10,7 @@ import weekly_report as report
 class ReportTests(unittest.TestCase):
     def setUp(self):
         self.sha = "a" * 40
-        self.pr = {"head": {"sha": self.sha, "repo": {"full_name": "org/repo"},
+        self.pr = {"user": {"login": "github-actions[bot]"}, "head": {"sha": self.sha, "repo": {"full_name": "org/repo"},
                             "ref": "codex/upstream-pins-42"},
                    "base": {"sha": "baseline"}, "state": "open", "mergeable": True}
         self.results = {name: {"result": "success", "outputs": dict.fromkeys(checks, "success")}

@@ -109,7 +109,8 @@ def publish(env):
         raise ValueError("Invalid PR number or commit")
     pr = api("pulls/" + number) if number else None
     if number and (pr["head"]["repo"]["full_name"] != env["GITHUB_REPOSITORY"]
-            or pr["head"]["ref"] != "codex/upstream-pins-" + env["GITHUB_RUN_ID"]):
+            or not re.fullmatch(r"codex/upstream-pins-\d+", pr["head"]["ref"])
+            or pr["user"]["login"] != "github-actions[bot]"):
         raise ValueError("Unexpected update branch")
     run = f"{env['GITHUB_SERVER_URL']}/{env['GITHUB_REPOSITORY']}/actions/runs/{env['GITHUB_RUN_ID']}"
     ok, body = summarize(pr, sha, env["GITHUB_SHA"], json.loads(env["RESULTS"]),

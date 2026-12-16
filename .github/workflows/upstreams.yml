@@ -2,6 +2,7 @@ name: Review upstream changes
 on:
   schedule:
     - cron: '23 9 * * 5'
+    - cron: '23 10 * * 5'
   workflow_dispatch:
 permissions:
   contents: read
@@ -11,10 +12,14 @@ concurrency:
 jobs:
   propose:
     outputs:
-      pr: ${{ steps.open.outputs.pr }}
-      sha: ${{ steps.open.outputs.sha }}
-      changes: ${{ steps.open.outputs.changes }}
-    if: github.ref_name == github.event.repository.default_branch
+      pr: ${{ steps.snapshot.outputs.pr || steps.open.outputs.pr }}
+      sha: ${{ steps.snapshot.outputs.sha || steps.open.outputs.sha }}
+      changes: ${{ steps.snapshot.outputs.changes || steps.open.outputs.changes }}
+    if: >-
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.repository == 'gbpmp2/saas-agent-os-template' && github.event.schedule == '23 10 * * 5') ||
+       (github.repository != 'gbpmp2/saas-agent-os-template' && github.event.schedule == '23 9 * * 5'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -24,13 +29,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Compare pins and reference repositories
+      - name: Resolve and validate the weekly snapshot
+        id: snapshot
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 scripts/upstreams.py --apply | tee -a "$GITHUB_STEP_SUMMARY"
-          git diff >> "$RUNNER_TEMP/candidate.patch"
+          python3 scripts/weekly_sync.py | tee -a "$GITHUB_STEP_SUMMARY"
+          git diff --cached >> "$RUNNER_TEMP/candidate.patch"
           if test -s "$RUNNER_TEMP/candidate.patch"; then
             echo '~~~diff' >> "$GITHUB_STEP_SUMMARY"
             cat "$RUNNER_TEMP/candidate.patch" >> "$GITHUB_STEP_SUMMARY"
@@ -38,15 +44,12 @@ jobs:
           fi
       - name: Propose new tool pins without executing upstream code
         id: open
+        if: steps.snapshot.outputs.pr == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git diff --quiet && exit 0
-          if gh pr list --state open --json headRefName --jq '.[].headRefName' | grep -q '^codex/upstream-pins-'; then
-            echo "An existing update is awaiting review." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
+          git diff --cached --quiet && exit 0
           branch="codex/upstream-pins-$GITHUB_RUN_ID"
           echo "changes=$(python3 -I scripts/weekly_report.py changes)" >> "$GITHUB_OUTPUT"
           git switch -c "$branch"
