@@ -14,7 +14,7 @@ Run index again after changes or a branch switch. Search returns up to five keyw
 
 ## Gruntas for multiple workers
 
-The installer verifies the [Gruntas release](https://github.com/gruntas/gruntas/releases/tag/v2026.12.23) against a pinned SHA-256 digest. Windows x64 supports the version check. For coordination run the installer again inside Linux, Ubuntu on WSL or macOS on x64 or arm64.
+The installer verifies the [Gruntas release](https://github.com/gruntas/gruntas/releases/tag/v2026.12.27) against a pinned SHA-256 digest. Windows x64 supports the version check. For coordination run the installer again inside Linux, Ubuntu on WSL or macOS on x64 or arm64.
 
     python factory/worker_tools.py gruntas install
     python factory/worker_tools.py gruntas version
