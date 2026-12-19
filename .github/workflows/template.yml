@@ -172,6 +172,9 @@ jobs:
           python3 factory/skill_up.py
           python3 factory/toolkit.py audit
           python3 -B factory/gstack.py health
+          python3 -B factory/harness2_runner.py health
+          python3 -B factory/harness2_runner.py demo --k 2
+          python3 -B factory/harness_experiment.py factory/harness.example.json --change context --budget-nanos 20000000
           python3 -B -m unittest discover -s factory -p "test_gstack.py"
           python3 factory/capabilities.py
           python3 factory/evidence.py benchmark factory/benchmark.example.json

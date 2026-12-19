@@ -34,3 +34,7 @@ Merging, tagging, publishing, deploying or overriding branch protections from th
 SHA, READY or HOLD, evidence links, remaining blockers and recovery owner.
 
 See the [guide map and checks](../../../docs/gstack.md).
+
+## Workflow experiments
+
+A successful Harness2 experiment is evidence for review only. Require fresh checks on the composed candidate SHA and preserve manual merge authority.

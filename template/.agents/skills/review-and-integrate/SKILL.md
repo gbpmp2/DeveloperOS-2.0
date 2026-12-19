@@ -32,3 +32,7 @@ Use `python factory/signals.py review review.json SHA` with the reviewed commit 
 ## Additional review
 
 Read the base-to-head diff from the perspective of a second tenant and a retrying client. Rank findings by impact, location and reproducible failure. Separate blockers from polish. Link the exact reviewed SHA to the [release gate](../release-readiness-gate/SKILL.md).
+
+## Workflow experiments
+
+For workflow improvements verify the unchanged baseline, held-out outcomes, total experiment spend and rollback. Check for accidental traces and customer data before a draft.

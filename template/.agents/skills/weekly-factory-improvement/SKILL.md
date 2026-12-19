@@ -35,3 +35,7 @@ Group project corrections with `python factory/signals.py feedback events.json P
 ## Additional review
 
 Compare this week's escaped defects and repeated review findings to the previous window. Pick one recurring cause, assign an owner and test the strongest feasible prevention. Recheck recurrence next week. Skip changes when evidence is flat.
+
+## Workflow experiments
+
+For a recurring failure use [recursive improvement](../recursive-harness-improvement/SKILL.md). Review prior holds first. Skip unchanged ideas and retain the weekly one-skill limit.

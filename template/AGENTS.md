@@ -19,6 +19,7 @@ Run `python3 -B -m unittest discover -s factory` on Linux or WSL for the full fa
 For clean-checkout setup use [Reproduce a product environment](.agents/skills/reproducible-environments/SKILL.md). For deployment boundaries and capacity decisions use [Document product architecture](.agents/skills/product-architecture/SKILL.md). Link the product's verified environment and architecture guides here as they are created.
 
 ## Workflow
+- For recurring workflow failures, use [bounded Harness2 experiments](docs/harness2.md). Keep raw trials private and preserve manual review.
 - For uncertain demand, major scope choices, exploratory QA or release decisions, select one [focused review](docs/gstack.md). Keep weekly merges manual.
 - Read the relevant workflow in the [shared skill library](.agents/skills/README.md).
 - Use Superpowers by default for substantial engineering changes. Load only the current step. For small edits, review the diff and run focused checks.

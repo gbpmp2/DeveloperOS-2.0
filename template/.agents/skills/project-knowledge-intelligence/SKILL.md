@@ -1,8 +1,9 @@
 ---
 name: project-knowledge-intelligence
 description: Use when mapping unfamiliar dependencies, cross-repository impact or architecture before a broad change.
-type: workflow
-lifecycle: active
+metadata:
+  type: workflow
+  lifecycle: active
 ---
 
 # Find relevant project context
@@ -29,3 +30,7 @@ For large local Markdown collections use [QMD document search](../../../docs/wor
 ## Product evidence
 
 Resolve terminology from GitHub first. Use QMD for docs and Serena for definitions. Try Graphify for a cross-module map. Compare OpenViking retrieval on synthetic data before any persistent use. Never share private indexes between ventures. Use Context7 only for public package names and specific versions.
+
+## Workflow experiments
+
+Keep experiment records product-local. Use [cross-project learning](../cross-project-learning/SKILL.md) before transferring a lesson between ventures. Never index raw private traces into shared search.

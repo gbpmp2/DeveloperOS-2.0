@@ -34,3 +34,7 @@ Use `python factory/scorecard.py cohorts.json` for venture-by-venture review. Gr
 ## Additional review
 
 Compare matched tasks with and without one optional review using `python factory/harness_cost.py runs.json`. Report acceptance, regressions, tokens and cost per accepted task alongside sample size. Hold adoption on quality loss or inconclusive results.
+
+## Workflow experiments
+
+Charge failed probes and composition attempts to the improvement budget. Report the break-even number of accepted tasks and flag any missing price data.

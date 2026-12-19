@@ -35,3 +35,7 @@ Run `python factory/evidence.py benchmark trials.json` on [matched tasks](../../
 ## Skill evaluation
 
 Run [Skill-Up](../../../docs/skill-up.md) for skill changes. Validate and preview the cases first. Compare live reports only in an approved disposable environment.
+
+## Workflow experiments
+
+For matched workflow trials use [controlled experiments](../controlled-harness-experiment/SKILL.md). Freeze graders separately and replay the combined change against unseen tasks.

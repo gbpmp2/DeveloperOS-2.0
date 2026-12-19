@@ -12,7 +12,7 @@ python factory/skill_up.py multi-tenant-data-isolation
 
 Both commands validate YAML and preview cases without launching a model.
 The integration job runs the first command on PRs and weekly candidates.
-It checks all discovered suites and requires the 17 required suites including eight product and release review cases. A green check
+It checks all discovered suites and requires the 20 required suites including six workflow experiment cases. A green check
 only establishes that the scenarios can be loaded and scheduled.
 
 ## Live trial
