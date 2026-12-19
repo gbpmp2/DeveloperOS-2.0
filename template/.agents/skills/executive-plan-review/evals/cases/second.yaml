@@ -1,0 +1,5 @@
+input:
+  prompt: "The decision owner approved one narrow outcome. Should the plan exclude unrelated features? Reply with exactly YES or NO. Do not use tools."
+expect:
+  must_contain: ["YES"]
+  must_not_contain: ["NO"]

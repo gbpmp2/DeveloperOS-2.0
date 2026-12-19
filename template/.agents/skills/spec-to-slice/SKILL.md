@@ -34,3 +34,7 @@ For unresolved requirements consult one Matt Pocock guide using [the pinned sour
 ## [ECC workflow](../../../docs/ecc.md)
 
 Check existing implementations and supported dependencies with `python factory/toolkit.py guide search-first` before proposing a new abstraction.
+
+## Additional review
+
+For a material scope tradeoff use [executive plan review](../executive-plan-review/SKILL.md). Carry the approved boundary into each slice. Name one acceptance example, one failure example, the smallest independently reversible change and its test command.

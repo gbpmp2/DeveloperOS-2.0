@@ -26,3 +26,7 @@ Use [Product design contract](../../../DESIGN.md) for UI changes.
 ## Product evidence
 
 Run `bash factory/quality.sh` for pinned desktop and mobile checks. Include the actual first value event, empty, error and success states. Review keyboard focus, screen-reader flow, breakpoint overflow, rendering budget and screenshots. Reject missing baselines and unexplained visual changes. A separate reviewer owns golden image acceptance.
+
+## Additional review
+
+Escalate unexplained behavior to [exploratory browser QA](../exploratory-browser-qa/SKILL.md) with the current route and fixture. Preserve a redacted replay and turn confirmed failures into stable assertions. Keep untested viewports visible.
