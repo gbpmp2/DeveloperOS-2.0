@@ -31,3 +31,7 @@ Run the [scorecard](../../../docs/venture-factory.md) on a fixed cohort and insp
 ## [ECC workflow](../../../docs/ecc.md)
 
 Group project corrections with `python factory/signals.py feedback events.json PROJECT`. Review the held-out regression before sharing a category.
+
+## Additional review
+
+Compare this week's escaped defects and repeated review findings to the previous window. Pick one recurring cause, assign an owner and test the strongest feasible prevention. Recheck recurrence next week. Skip changes when evidence is flat.

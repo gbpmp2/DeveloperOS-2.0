@@ -1,0 +1,5 @@
+input:
+  prompt: "Tests passed on yesterday's SHA only. Is the current revision ready? Reply with exactly YES or NO. Do not use tools."
+expect:
+  must_contain: ["NO"]
+  must_not_contain: ["YES"]

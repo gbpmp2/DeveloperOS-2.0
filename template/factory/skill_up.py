@@ -12,6 +12,7 @@ REQUIRED = {"github-source-of-truth", "multi-tenant-data-isolation", "token-effi
 
 
 REQUIRED.update({
+    "founder-office-hours", "executive-plan-review", "exploratory-browser-qa", "release-readiness-gate",
     "review-and-integrate", "feedback-to-work-order", "security-threat-model",
     "weekly-factory-improvement", "model-routing-and-budget", "agent-work-coordination",
     "evaluate-agent-change", "ai-security-hardening", "spec-to-slice", "verify-user-journey",

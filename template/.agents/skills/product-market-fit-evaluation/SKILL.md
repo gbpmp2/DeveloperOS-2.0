@@ -21,3 +21,7 @@ Use [the register](../../../docs/venture-register.md) to recover the buyer, pain
 - [ ] Refer cross-product decisions to [portfolio governance](../venture-portfolio-governance/SKILL.md).
 
 [Product discovery sources](https://github.com/phuryn/pm-skills)
+
+## Additional review
+
+Separate curiosity, activation, repeat use and renewal by acquisition cohort. Check churned buyers as well as survivors. Report the denominator, observation window and what would reverse the decision. Route uncertain demand to [founder office hours](../founder-office-hours/SKILL.md).

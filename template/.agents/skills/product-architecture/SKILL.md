@@ -31,3 +31,7 @@ Match names to [DOMAIN.md](../../../DOMAIN.md). Record material choices using [n
 ## Product evidence
 
 Start with a modular monolith. Document domain, UI, adapter, data and auth boundaries, deployment and rollback. Record measurable scale thresholds, migration cost and failure isolation in a MADR-style decision. Check dependency rules in [architecture drift](../architecture-drift-detection/SKILL.md) before introducing a new service.
+
+## Additional review
+
+Trace one request through trust boundaries, storage and retries. For each risky edge name the failure, recovery, observable signal and regression test. Compare a simpler design and record the measured trigger for revisiting it.
