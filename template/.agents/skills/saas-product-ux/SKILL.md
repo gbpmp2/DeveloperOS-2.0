@@ -34,3 +34,7 @@ Use [Product design contract](../../../DESIGN.md).
 ## Product evidence
 
 Define typography, spacing, semantic colors, focus state and component tokens in DESIGN.md. Render Storybook states when available. Use Impeccable critique and audit on one real route. Check desktop and mobile evidence via [journey verification](../verify-user-journey/SKILL.md). Use [conversion optimization](../conversion-optimization/SKILL.md) for measurable friction.
+
+## Additional review
+
+Before coding, sketch the primary action, reading order, responsive constraints and empty, loading, error and success states. After coding, compare actual mobile and desktop captures against those decisions. Prioritize blockers over polish and rerun the task after fixes.

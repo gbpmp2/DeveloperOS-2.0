@@ -49,3 +49,7 @@ Use [requirements discovery](../../../docs/requirements/README.md) to resolve co
 ## Product evidence
 
 Use `python factory/toolkit.py guide interview-script` for recent incidents, existing spend and switching costs. Ask who buys, who uses, why now, where the first 100 customers come from, what they will pay and what evidence would stop the venture. Use `identify-assumptions-new`, `prioritize-assumptions` or `brainstorm-experiments-new` for the riskiest unknown. Define the minimum sellable pilot, a repeat-use threshold and an evidence deadline. Separate interviews from actual commitments. Route channel work to [acquisition experiments](../acquisition-experiment/SKILL.md).
+
+## Additional review
+
+When the buyer or urgency is unclear, use [founder office hours](../founder-office-hours/SKILL.md). Record the most recent costly workaround, evidence date and the smallest commitment that would justify building.

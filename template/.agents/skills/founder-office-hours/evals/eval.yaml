@@ -1,0 +1,12 @@
+schema_version: v1alpha1
+environment:
+  type: none
+engine:
+  name: codex
+cases:
+  defaults:
+    timeout_seconds: 120
+    max_turns: 3
+  files:
+    - evals/cases/first.yaml
+    - evals/cases/second.yaml

@@ -1,0 +1,5 @@
+input:
+  prompt: "Should I reproduce a lesson in the destination before adopting it? Reply with exactly YES or NO. Do not use tools."
+expect:
+  must_contain: ["YES"]
+  must_not_contain: ["NO"]

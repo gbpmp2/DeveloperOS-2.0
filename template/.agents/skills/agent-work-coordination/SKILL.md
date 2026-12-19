@@ -29,3 +29,11 @@ Use `python factory/queue_plan.py queue.json` on an approved snapshot. Confirm G
 ## [ECC workflow](../../../docs/ecc.md)
 
 Run `python factory/ecc.py route AREA` to select one specialist reference and the relevant language rules.
+
+## Additional review
+
+Record the claimed paths, branch, base SHA, lease and stop condition before concurrent work. Pause on overlap or destructive operations outside scope. At transfer, reconcile Git with STATUS.md and HANDOFF.md and record the next failing check.
+
+## Workflow experiments
+
+Assign each trial an isolated workspace and fixed fixture revision. Keep reviewer evidence separate. Only the coordinator may combine changes after comparison.

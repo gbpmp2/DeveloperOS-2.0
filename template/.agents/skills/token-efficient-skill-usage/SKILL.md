@@ -46,3 +46,11 @@ For request-level exports, use the [cost and quality comparison](../../../docs/h
 ## [ECC workflow](../../../docs/ecc.md)
 
 Read selected cumulative ECC usage snapshots with `python factory/signals.py costs tasks.json costs.jsonl`. Keep raw sessions local.
+
+## Additional review
+
+For an optional [gstack review](../../../docs/gstack.md), select one question and read only its relevant section. Stop when answered. Compare matched tasks using measured usage before making savings claims.
+
+## Workflow experiments
+
+Trial removal of one redundant instruction or optional skill at a time. Compare matched requests including cached input and reviewer tokens. Restore it if any required control is missed.

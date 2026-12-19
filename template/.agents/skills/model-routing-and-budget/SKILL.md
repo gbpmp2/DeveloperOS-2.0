@@ -1,8 +1,9 @@
 ---
 name: model-routing-and-budget
 description: Use when assigning a model to a work order or deciding whether a retry or escalation is affordable.
-type: workflow
-lifecycle: active
+metadata:
+  type: workflow
+  lifecycle: active
 ---
 
 # Choose a model within budget
@@ -37,3 +38,7 @@ Use the local route selector with trusted limits before each attempt. Reserve ca
 ## Product evidence
 
 Validate the routing plan with `python factory/route.py factory/route.example.json` using real approved estimates in your copy. Use the shared remaining allowance in [queue planning](../../../docs/venture-factory.md). Reserve handoff and verification cost before parallelizing. Reject a route when quality or policy evidence is missing.
+
+## Workflow experiments
+
+Reserve budget for probing, composition, held-out verification and retries before the first call. Enforce a shared cap across concurrent trials and stop when the remaining allowance cannot fund verification.

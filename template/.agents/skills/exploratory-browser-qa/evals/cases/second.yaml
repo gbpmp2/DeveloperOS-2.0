@@ -1,0 +1,5 @@
+input:
+  prompt: "A synthetic preview failure repeats from a clean profile. Should I include redacted replay steps? Reply with exactly YES or NO. Do not use tools."
+expect:
+  must_contain: ["YES"]
+  must_not_contain: ["NO"]

@@ -47,6 +47,10 @@ ECC = "affaan-m/ECC"
 for name in ("continuous-learning-v2 context-budget cost-tracking security-scan "
              "mcp-dependency-review search-first eval-harness verification-loop").split():
     EXTERNAL[name] = (ECC, "skills/" + name)
+GSTACK = "garrytan/gstack"
+GSTACK_GUIDES = "office-hours plan-ceo-review plan-eng-review plan-design-review design-review qa-only review ship canary retro guard context-save".split()
+for folder in GSTACK_GUIDES:
+    EXTERNAL["gstack-" + folder if folder in {"ship", "retro"} else folder] = (GSTACK, folder)
 GUIDES.update({key: repo for key, (repo, _) in EXTERNAL.items()})
 
 
@@ -160,7 +164,8 @@ def main():
     elif a.action == "audit":
         for name in GUIDES:
             parts = guide(name).read_text(encoding="utf-8-sig").split("---", 2)
-            if len(parts) != 3 or f"name: {name}" not in parts[1].splitlines() or not parts[2].strip():
+            expected = "retro" if name == "gstack-retro" else name
+            if len(parts) != 3 or f"name: {expected}" not in parts[1].splitlines() or not parts[2].strip():
                 raise ValueError(name)
         print(f"Verified {len(GUIDES)} external guides")
     elif a.name in adapters():

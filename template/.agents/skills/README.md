@@ -149,3 +149,16 @@ Fix failures and rerun verification before marking the task complete.
 - [Compare isolated prototypes](prototype-and-compare/SKILL.md) when an unresolved implementation choice needs a running experiment before a decision.
 - [Check implementation against architecture](architecture-drift-detection/SKILL.md) when reviewing whether changed dependencies, ownership or runtime behavior violate a documented boundary.
 - [Revisit a recorded decision](decision-validation/SKILL.md) when a measured limit, customer requirement or change in cost challenges an accepted architecture decision.
+
+## Optional product and release reviews
+
+- [Founder office hours](founder-office-hours/SKILL.md) when a proposed product has no clear buyer, urgent problem or evidence of demand.
+- [Executive plan review](executive-plan-review/SKILL.md) when a proposed investment changes the product promise, scope, risk or launch date.
+- [Exploratory browser QA](exploratory-browser-qa/SKILL.md) when an existing test misses a reported UI problem or a changed journey needs exploratory checks.
+- [Release readiness gate](release-readiness-gate/SKILL.md) when a candidate revision needs a go or hold recommendation before a human merge or rollout.
+
+## Workflow experiments
+
+- [Improve a recurring agent workflow](recursive-harness-improvement/SKILL.md) when the same agent failure recurs across tasks or a costly workflow needs a new strategy.
+- [Compare agent workflows](controlled-harness-experiment/SKILL.md) when there is a specific baseline and candidate workflow to evaluate on matching tasks.
+- [Transfer a verified lesson](cross-project-learning/SKILL.md) when a measured improvement in one product could solve a recurring problem in another.

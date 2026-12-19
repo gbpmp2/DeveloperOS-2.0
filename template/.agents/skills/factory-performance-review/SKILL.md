@@ -1,8 +1,9 @@
 ---
 name: factory-performance-review
 description: Use when comparing delivery quality, cost and customer outcomes across reporting periods.
-type: workflow
-lifecycle: active
+metadata:
+  type: workflow
+  lifecycle: active
 ---
 
 # Review factory performance
@@ -29,3 +30,11 @@ Compare issue counts with trusted run telemetry and actual billed usage.
 ## Product evidence
 
 Use `python factory/scorecard.py cohorts.json` for venture-by-venture review. Group by product, cohort maturity and channel. Review accepted feature cost, delivery time, security backlog, recovery time, activation, retained payment and acquisition cost together. Record owner, cap, evidence link and next fund, hold or retire decision for each venture. Never average ratios across unrelated products. Review monthly with the venture owner.
+
+## Additional review
+
+Compare matched tasks with and without one optional review using `python factory/harness_cost.py runs.json`. Report acceptance, regressions, tokens and cost per accepted task alongside sample size. Hold adoption on quality loss or inconclusive results.
+
+## Workflow experiments
+
+Charge failed probes and composition attempts to the improvement budget. Report the break-even number of accepted tasks and flag any missing price data.
