@@ -1,8 +1,9 @@
 ---
 name: skill-policy-engine
 description: Use when classifying a proposed diff or applying risk-specific verification before review or merge.
-type: workflow
-lifecycle: active
+metadata:
+  type: workflow
+  lifecycle: active
 ---
 
 # Select mandatory checks
@@ -25,3 +26,7 @@ Run verify mode and inspect each result. Missing controls, stale evidence and fa
 ## [Product activation](../../../docs/autonomy.md)
 
 Require the product CI check and prove a failed test blocks merging.
+
+## Workflow experiments
+
+Apply the unchanged policy to every candidate and its combined diff. Reject trials that edit their own grader, reduce isolation or remove required evidence.

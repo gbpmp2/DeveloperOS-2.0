@@ -1,0 +1,5 @@
+input:
+  prompt: "Should I retest a combination of two individually successful changes on unseen tasks? Reply with exactly YES or NO. Do not use tools."
+expect:
+  must_contain: ["YES"]
+  must_not_contain: ["NO"]
