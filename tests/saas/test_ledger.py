@@ -58,6 +58,16 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(self.call(self.a, self.entry, **{"Content-Type":"text/plain"})[0], 415)
         self.assertEqual(self.call(self.a, dict(self.entry, reference="x"*5000))[0], 413)
 
+    def test_unknown_route_and_incomplete_request(self):
+        for route, code in (("/not-found", 404), ("/entries", 400)):
+            connection = HTTPConnection(*self.server.server_address, timeout=3)
+            self.addCleanup(connection.close)
+            connection.request("POST", route, "{" if code == 400 else None, {"Authorization": "Bearer " + self.a,
+                                                     "Content-Type": "application/json"})
+            response = connection.getresponse()
+            self.assertEqual(response.status, code)
+            self.assertEqual(json.loads(response.read()), {})
+
     def test_headers(self):
         c = HTTPConnection(*self.server.server_address, timeout=3)
         self.addCleanup(c.close)
