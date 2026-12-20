@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daybook | Invoice ledger</title>
+<link rel="stylesheet" href="/style.css">
+<main>
+<header><strong>Daybook</strong><span id="team">Invoice ledger</span></header>
+<h1>Invoice ledger</h1>
+<form id="login">
+<label>Workspace key<input type="password" id="key" required autocomplete="off"></label>
+<button>Open ledger</button>
+</form>
+<section id="book" hidden>
+<div class="balance">Net balance <output id="net"></output></div>
+<form id="entry">
+<label>Invoice reference<input id="ref" maxlength="80" required></label>
+<label>Amount (USD)<input id="amount" type="number" min="-1000000" max="1000000" step="0.01" required></label>
+<button>Add entry</button>
+</form>
+<p>Use a negative amount for a refund.</p>
+<h2>Activity</h2><ul id="rows"></ul>
+<button id="exit">Sign out</button>
+</section>
+<p role="alert" id="error"></p>
+</main>
+<script src="/app.js"></script>
+</html>
