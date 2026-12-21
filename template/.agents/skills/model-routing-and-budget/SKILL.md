@@ -46,3 +46,7 @@ Reserve budget for probing, composition, held-out verification and retries befor
 ## [DeveloperOS 2.1](../../../docs/developeros-2.1.md)
 
 Reserve each call before dispatch and settle recorded usage. Retain pending reservations after interruption.
+
+## Delivery evidence
+
+Use python -B factory/delivery_lab.py A.json B.json on private matched runs. Require distinct model revisions, equal first-pass prompts and verified usage receipts. Compare acceptance, tokens and cost per pass. Withhold promotion when evidence is synthetic or missing.

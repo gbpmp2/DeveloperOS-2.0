@@ -27,3 +27,7 @@ Follow the [venture rollout](../../../docs/venture-factory.md). Capture one owne
 ## [DeveloperOS 2.1](../../../docs/developeros-2.1.md)
 
 Require matched tasks, an isolated data set, a separate holdout and measurements per accepted result. Report missing evidence explicitly.
+
+## Delivery evidence
+
+In the DeveloperOS source checkout run node tests/saas/browser.mjs after installing the quality dependencies. Verify a committed write survives a dropped response, one UI retry produces one entry, and another workspace stays empty. Record retry_ms by viewport. Repeat on the actual product before rollout.

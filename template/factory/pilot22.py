@@ -66,8 +66,27 @@ def grade(fixtures, value):
         return 'syntax'
 
 
-def run(folder):
-    folder.mkdir(exist_ok=True)
+def dispatch(path, prompt, send):
+    """One worker per directory. A lost response requires reconciliation."""
+    if path.exists():
+        saved = json.loads(path.read_text())
+        if saved["prompt"] != prompt:
+            raise ValueError("stale checkpoint")
+        return saved["response"]
+    with path.with_suffix(".claim").open("x"):
+        result = send()
+        saved = {k:result[k] for k in ["response","prompt_eval_count","eval_count"]}
+        staging = path.with_suffix(".partial")
+        staging.write_text(json.dumps(dict(saved, prompt=prompt)))
+        staging.replace(path)
+    return saved["response"]
+
+
+def run(folder, guided=False):
+    if guided:
+        from delivery_lab import diagnose, HINTS
+        folder = folder / "guided"
+    folder.mkdir(parents=True, exist_ok=True)
     models = json.load(urlopen(URL+'tags', timeout=10))['models']
     if not any(m['name']==MODEL and m['digest']==DIGEST for m in models):
         raise ValueError('local model changed')
@@ -77,23 +96,22 @@ def run(folder):
         tasks = [item[1] for item in batch]
         def generate(prompt, attempt):
             path = folder / f'{start}-{attempt}.json'
-            if path.exists():
-                saved = json.loads(path.read_text())
-                if saved['prompt'] != prompt:
-                    raise ValueError('stale checkpoint')
-                return saved['response']
             body = dict(model=MODEL, prompt=prompt, stream=False, format=dict(type='array', items=dict(type='string'),
                                     minItems=prompt.count('\n'), maxItems=prompt.count('\n')),
                         options=dict(seed=7, temperature=0, num_predict=512))
-            with path.with_suffix('.claim').open('x'):
-                result = json.load(urlopen(URL+'generate', json.dumps(body).encode(), timeout=360))
-                saved = {k:result[k] for k in ['response','prompt_eval_count','eval_count']}
-                path.write_text(json.dumps(dict(saved,prompt=prompt)))
-            return saved['response']
-        history = solve(HEADER,tasks,generate,lambda i,v:grade(batch[i][2],v))
+            return dispatch(path, prompt, lambda: json.load(
+                urlopen(URL+'generate', json.dumps(body).encode(), timeout=360)))
+
+        def check(i, value):
+            if not guided:
+                return grade(batch[i][2], value)
+            reason = diagnose(batch[i][2], value)
+            return reason if reason == "pass" else reason + ": " + HINTS[reason]
+
+        history = solve(HEADER, tasks, generate, check)
         print(start,history,flush=True)
         (folder/f'{start}.out').write_text(json.dumps(history))
 
 
 if __name__ == '__main__':
-    run(Path(sys.argv[1]))
+    run(Path(sys.argv[1]), guided=sys.argv[2:] == ["--guided"])

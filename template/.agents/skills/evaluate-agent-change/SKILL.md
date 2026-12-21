@@ -39,3 +39,7 @@ Run [Skill-Up](../../../docs/skill-up.md) for skill changes. Validate and previe
 ## Workflow experiments
 
 For matched workflow trials use [controlled experiments](../controlled-harness-experiment/SKILL.md). Freeze graders separately and replay the combined change against unseen tasks.
+
+## Delivery evidence
+
+Run python -B -m unittest discover -s factory -p test_delivery_lab.py from the template. Separate unsupported syntax, invalid names, types and boundary errors. Compare guided repair against a frozen baseline. Require crash recovery and no duplicate dispatch before changing defaults.
