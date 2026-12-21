@@ -43,3 +43,11 @@ function calls count as syntax failures even if mathematically valid.
 A single model and seed cannot validate routing or cost savings. Require a
 matched multi-model comparison and independent full application work before
 promoting any default. Do not compare these scores directly with 2.1 SQL.
+
+## Pilot result
+
+DeveloperOS 2.2 preview. Manual merge only. Keep automatic repairs opt-in.
+
+The scored local Gemma run covered 150 synthetic predicates (10 rule families, five thresholds, three product vocabularies), not a full-stack application benchmark. First pass 113/150 with 4,175 tokens. One targeted repair round recovered nine of 37 failures for 122/150 using 5,776 total tokens across 30 calls. Tokens per accepted task rose from 36.95 to 47.34. Final failures include 18 unsupported or invalid expressions and ten incorrect results. An earlier JSON wrapper calibration used 290 recorded tokens plus an interrupted request with unknown usage, excluded from the scored trial.
+
+Hold default promotion. Test boundary-specific feedback and separately evaluate safe support for absolute differences. Run matched full-stack trials before claiming cost savings. See template/factory/results22.json and template/docs/developeros-2.2.md.
