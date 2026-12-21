@@ -40,6 +40,26 @@ def route(plan):
             options.append((model["micros"], model["tokens"], model["id"]))
     if not options:
         raise ValueError("no eligible route")
+    history = plan.get("history", {})
+    if history:
+        from fractions import Fraction
+        ranked = []
+        for cost, tokens, name in options:
+            sample = history.get(plan["task"], {}).get(name)
+            if sample is None:
+                break
+            total, passed = amount(sample["attempts"]), amount(sample["accepted"])
+            if passed > total:
+                raise ValueError("invalid history")
+            if total < 10:
+                break
+            if passed:
+                ranked.append((Fraction(cost * total, passed),
+                               Fraction(tokens * total, passed), name))
+        else:
+            if not ranked:
+                raise ValueError("no verified successes")
+            return min(ranked)[2]
     return min(options)[2]
 
 
