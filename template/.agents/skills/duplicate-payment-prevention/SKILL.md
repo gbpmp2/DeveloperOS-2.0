@@ -27,3 +27,7 @@ Never send a live charge to test retries. Avoid logging tokens or payment data.
 ## Output
 
 Record the revision, test command, replay count, reconciliation result and recovery owner.
+
+## [DeveloperOS 2.4](../../../docs/developeros-2.4.md)
+
+Parse exact minor units and reject excess precision. Verify refunds, duplicate writes, conflicting replays, currency scale and both signed limits against an independent ledger.

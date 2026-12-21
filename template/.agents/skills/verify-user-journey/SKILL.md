@@ -30,3 +30,7 @@ Run `bash factory/quality.sh` for pinned desktop and mobile checks. Include the 
 ## Additional review
 
 Escalate unexplained behavior to [exploratory browser QA](../exploratory-browser-qa/SKILL.md) with the current route and fixture. Preserve a redacted replay and turn confirmed failures into stable assertions. Keep untested viewports visible.
+
+## [DeveloperOS 2.4](../../../docs/developeros-2.4.md)
+
+Measure authenticated navigation through visible data and paint at mobile and desktop widths. Retain repeated samples and check lost-response retries commit once.

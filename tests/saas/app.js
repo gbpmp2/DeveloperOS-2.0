@@ -1,3 +1,11 @@
+function usdCents(text) {
+  const parts = /^(-?)([0-9]*)(?:\.([0-9]{1,2}))?$/.exec(text)
+  if (!parts || !(parts[2] || parts[3])) throw Error('Use dollars with at most two decimal places.')
+  const amount = Number(parts[2] + (parts[3] || '').padEnd(2,'0'))
+  if (!Number.isSafeInteger(amount) || amount < 1 || amount > 100000000)
+    throw Error('Enter a nonzero amount up to $1,000,000.')
+  return parts[1] ? -amount : amount
+}
 const el = id => document.getElementById(id)
 const money = cents => (cents / 100).toLocaleString('en-US', {style:'currency',currency:'USD'})
 let pending
@@ -37,7 +45,7 @@ for (const id of ['login','entry']) el(id).onsubmit = async event => {
   try {
     if (id === 'entry') {
       const reference = el('ref').value
-      const cents = Math.round(Number(el('amount').value)*100)
+      const cents = usdCents(el('amount').value)
       if (pending?.reference !== reference || pending.cents !== cents)
         pending = {reference,cents,key:crypto.randomUUID()}
       await request(pending)
