@@ -43,3 +43,9 @@ For matched workflow trials use [controlled experiments](../controlled-harness-e
 ## Delivery evidence
 
 Run python -B -m unittest discover -s factory -p test_delivery_lab.py from the template. Separate unsupported syntax, invalid names, types and boundary errors. Compare guided repair against a frozen baseline. Require crash recovery and no duplicate dispatch before changing defaults.
+
+## Golden dataset evaluation
+
+Freeze expected answers before generation. Include normal, denied and replay cases in a separate holdout. Store sanitized observed values with trace references. Investigate every mismatch and require independent review for golden edits.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

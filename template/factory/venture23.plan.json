@@ -1,0 +1,81 @@
+{
+  "actor": "workspace owner",
+  "entry": "Invite dialog",
+  "friction": "duplicate retries",
+  "workaround": "contact support",
+  "metric": "seconds to join",
+  "baseline": 120,
+  "target": 60,
+  "source": "synthetic/interview-1",
+  "requirement": "REQ-42@1",
+  "slices": [
+    {
+      "id": "WO-42",
+      "feedback": "FB-9",
+      "owner": "growth",
+      "excluded": "provider delivery",
+      "rollback": "disable invites",
+      "blueprint": "BP-3",
+      "scope": [
+        "ui/invite.tsx",
+        "api/invite.py",
+        "db/invite.sql"
+      ],
+      "risks": [
+        "tenant",
+        "api",
+        "ui"
+      ],
+      "cases": [
+        {
+          "id": "A1",
+          "given": "owner",
+          "action": "retry invite",
+          "expected": "one invitation",
+          "check": "journey.retry"
+        },
+        {
+          "id": "A2",
+          "given": "different tenant",
+          "action": "read invitation",
+          "expected": "denied",
+          "check": "journey.denied"
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "edges": [
+      "ui->api",
+      "api->db"
+    ],
+    "contract": {
+      "status": "int",
+      "id": "str"
+    },
+    "p95_ms": 350,
+    "max_error_bp": 100,
+    "stages": [
+      1,
+      10,
+      50,
+      100
+    ],
+    "min_requests": 100,
+    "permissions": [
+      "read",
+      "test"
+    ],
+    "context_chars": 4000,
+    "tokens": [
+      "space-2",
+      "brand"
+    ],
+    "viewports": [
+      390,
+      1280
+    ],
+    "min_cohort": 100,
+    "min_margin_bp": 5000
+  }
+}

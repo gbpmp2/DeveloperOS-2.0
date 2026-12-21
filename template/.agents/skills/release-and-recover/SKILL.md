@@ -24,3 +24,9 @@ Record the cohort, sample size, observation window, observed outcomes and recove
 ## Additional review
 
 Use the [release gate](../release-readiness-gate/SKILL.md) on the final SHA. After an authorized rollout, compare cohort errors and latency to the baseline through the observation window. Hold expansion on missing telemetry. Record the recovery decision and verify the primary journey again.
+
+## Progressive delivery
+
+Choose ascending audience percentages ending at 100. Verify a rollback drill first. Compare current telemetry with policy at every stage. Hold on missing evidence and have the release owner approve each increase.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

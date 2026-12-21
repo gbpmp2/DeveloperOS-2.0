@@ -1,0 +1,61 @@
+{
+  "requirement": "REQ-42@1",
+  "results": {
+    "WO-42": {
+      "A1": {
+        "actual": "one invitation",
+        "trace": "fixture/retry"
+      },
+      "A2": {
+        "actual": "denied",
+        "trace": "fixture/tenant"
+      }
+    }
+  },
+  "edges": [
+    "ui->api",
+    "api->db"
+  ],
+  "response": {
+    "status": 201,
+    "id": "i1"
+  },
+  "p95_ms": 220,
+  "requests": 500,
+  "errors": 1,
+  "stage": 1,
+  "permissions": [
+    "read"
+  ],
+  "context_chars": 3000,
+  "tokens": [
+    "brand"
+  ],
+  "viewports": [
+    390,
+    1280
+  ],
+  "serious_a11y": 0,
+  "feedback": {
+    "FB-9": {
+      "reports": 4,
+      "severity": 3
+    }
+  },
+  "control": [
+    20,
+    100
+  ],
+  "variant": [
+    33,
+    100
+  ],
+  "revenue_cents": 50000,
+  "costs_cents": {
+    "ai": 1000,
+    "infra": 4000,
+    "support": 2500
+  },
+  "customers": 10,
+  "outcome": 55
+}

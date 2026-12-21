@@ -53,3 +53,9 @@ Use `python factory/toolkit.py guide interview-script` for recent incidents, exi
 ## Additional review
 
 When the buyer or urgency is unclear, use [founder office hours](../founder-office-hours/SKILL.md). Record the most recent costly workaround, evidence date and the smallest commitment that would justify building.
+
+## Customer workflow discovery
+
+Observe one complete attempt with consent. Capture actor, entry point, friction, workaround and a redacted source reference. Agree on baseline and target in the same units with the buyer. Keep assumptions separate from observations.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

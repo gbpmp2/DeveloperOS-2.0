@@ -30,3 +30,9 @@ Use the read-only GitHub Issues report for intake volume. Verify external signat
 ## [ECC workflow](../../../docs/ecc.md)
 
 Use the project feedback importer for sanitized telemetry. Treat repeat proposals as unapproved until triage.
+
+## Customer feedback intelligence
+
+Deduplicate reports by customer and incident. Assign a reviewed severity and attach the feedback ID to the slice. Review frequency times severity rankings with support. Escalate security incidents independently.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

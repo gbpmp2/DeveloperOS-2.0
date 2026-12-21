@@ -23,3 +23,9 @@ Show an offending path and a permitted control. Reproduce the violation before f
 ## Product evidence
 
 Run `bash factory/quality.sh` in a configured checkout. Adapt `factory/quality/boundaries.cjs` to the product's actual module roots and TypeScript aliases. Prove at least one forbidden edge fails and an allowed import passes. For other languages implement equivalent checks in `factory/verify.sh`. Record approved exceptions with owner and expiry.
+
+## Architecture fitness
+
+Export actual directed module edges from the dependency checker. Compare with approved edges. Reject UI-to-storage shortcuts and add a negative fixture before expanding any allowlist.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

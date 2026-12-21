@@ -38,3 +38,9 @@ Define typography, spacing, semantic colors, focus state and component tokens in
 ## Additional review
 
 Before coding, sketch the primary action, reading order, responsive constraints and empty, loading, error and success states. After coding, compare actual mobile and desktop captures against those decisions. Prioritize blockers over polish and rerun the task after fixes.
+
+## Design system enforcement
+
+Extract used design tokens, compare against the approved theme and capture each required viewport. Check keyboard focus and serious accessibility findings. Require separate visual review for layout and branding.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.
