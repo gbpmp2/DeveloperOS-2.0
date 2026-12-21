@@ -49,3 +49,7 @@ Run python -B -m unittest discover -s factory -p test_delivery_lab.py from the t
 Freeze expected answers before generation. Include normal, denied and replay cases in a separate holdout. Store sanitized observed values with trace references. Investigate every mismatch and require independent review for golden edits.
 
 Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.
+
+## [DeveloperOS 2.4](../../../docs/developeros-2.4.md)
+
+For financial changes compare blind reviews on identical inputs. Record model digests and revision-specific test results. An approving model cannot override a failing boundary case.

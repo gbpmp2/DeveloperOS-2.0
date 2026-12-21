@@ -50,3 +50,7 @@ Reserve each call before dispatch and settle recorded usage. Retain pending rese
 ## Delivery evidence
 
 Use python -B factory/delivery_lab.py A.json B.json on private matched runs. Require distinct model revisions, equal first-pass prompts and verified usage receipts. Compare acceptance, tokens and cost per pass. Withhold promotion when evidence is synthetic or missing.
+
+## [DeveloperOS 2.4](../../../docs/developeros-2.4.md)
+
+Reconcile deduplicated model, repair, infrastructure, CI and labor receipts for the same revision and period. Keep missing costs unknown. Compare cost per accepted change only with complete records.
