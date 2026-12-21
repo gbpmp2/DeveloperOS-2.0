@@ -32,6 +32,8 @@ all selected guides and previews Skill-Up cases. Merges remain manual.
 
 ## Release evidence
 
+For an independent GitHub check follow [DeveloperOS 2.1](developeros-2.1.md).
+
 Use the SHA from the candidate and required check names from branch and product policy.
 Run `python factory/gstack.py gate evidence.json --sha FULL_SHA --require tests review ui`.
 Replace FULL_SHA with the actual 40-character revision. Include every applicable check.

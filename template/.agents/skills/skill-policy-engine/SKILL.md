@@ -30,3 +30,7 @@ Require the product CI check and prove a failed test blocks merging.
 ## Workflow experiments
 
 Apply the unchanged policy to every candidate and its combined diff. Reject trials that edit their own grader, reduce isolation or remove required evidence.
+
+## [DeveloperOS 2.1](../../../docs/developeros-2.1.md)
+
+Recompute required checks from the actual diff before reviewing evidence. Include new risks in the verified order.

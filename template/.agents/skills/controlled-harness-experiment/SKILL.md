@@ -20,3 +20,7 @@ Produce a reproducible cost and quality decision.
 Record the private evidence, total spend and repeatability. A passing score permits human review only. Never infer production savings from the demo.
 
 See the [Harness² commands and limits](../../../docs/harness2.md).
+
+## [DeveloperOS 2.1](../../../docs/developeros-2.1.md)
+
+Freeze variant, seed, fixture revision and model identity. Separate structured-output failures from functional failures. Report retries and lost baseline cases.

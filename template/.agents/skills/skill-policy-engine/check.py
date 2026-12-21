@@ -56,6 +56,32 @@ def writer_scope(order):
     return result
 
 
+HINTS = {
+    "api": {"api", "routes", "endpoints", "webhooks"},
+    "auth": {"auth", "oauth", "sessions", "login"},
+    "billing": {"billing", "payments", "stripe"},
+    "tenant": {"tenant", "tenants", "workspace", "workspaces", "db", "sql", "migrations"},
+    "migration": {"migrations", "migration"},
+    "ui": {"ui", "frontend", "tsx", "jsx", "css", "html"},
+    "infra": {"terraform", "dockerfile", "workflows"},
+}
+
+
+def infer(order, changed=()):
+    import re
+    words = set(re.split("[^a-z0-9]+", " ".join([*order["scope"], *changed]).lower()))
+    risks = set(order["risks"]) | {r for r, keys in HINTS.items() if keys & words}
+    if order.get("kind") == "landing":
+        risks.update(("conversion", "ui"))
+    if order.get("kind") == "release":
+        risks.update(("auth", "migration"))
+    if order.get("kind") == "product":
+        risks.update(("architecture", "discovery"))
+    if "api" in risks:
+        risks.add("tenant")
+    return risks
+
+
 def check(order, mode, sha):
     require(isinstance(order, dict), "expected order object")
     writer_scope(order)
@@ -71,9 +97,11 @@ def check(order, mode, sha):
         require(isinstance(items, dict) and items and
                 all(text(k) and text(v) for k, v in items.items()), key)
     require(order["criteria"].keys() == order["checks"].keys(), "criterion mismatch")
-    risks = set(order["risks"]) | {"general"}
+    risks = infer(order) | {"general"}
     require(risks <= POLICY.keys(), "unknown risk")
     required = {"test:" + k for k in order["criteria"]} | {POLICY[r] for r in risks}
+    if order.get("kind") == "release":
+        required.add("release-readiness-gate")
     if "ui" in risks:
         required.add("saas-product-ux")
     if "benchmark" in risks:

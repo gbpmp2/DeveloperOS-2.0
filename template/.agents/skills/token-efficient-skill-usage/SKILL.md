@@ -54,3 +54,7 @@ For an optional [gstack review](../../../docs/gstack.md), select one question an
 ## Workflow experiments
 
 Trial removal of one redundant instruction or optional skill at a time. Compare matched requests including cached input and reviewer tokens. Restore it if any required control is missed.
+
+## [DeveloperOS 2.1](../../../docs/developeros-2.1.md)
+
+Start with the skill list returned by queue_plan.py. Preserve mandatory risk controls and compare accepted tasks per token before adopting a smaller context.

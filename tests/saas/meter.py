@@ -20,7 +20,7 @@ cases = [
 
 def request(path, body=None):
     data = json.dumps(body).encode() if body else None
-    with client.open("http://" + HOST + "/api/" + path, data=data, timeout=220) as response:
+    with client.open("http://" + HOST + "/api/" + path, data=data, timeout=900) as response:
         return json.load(response)
 
 

@@ -21,7 +21,11 @@ def score(data, change, budget):
         hold.append("unaccepted candidate tasks")
     if not candidate["cost_nanos"] or not baseline["cost_nanos"]:
         hold.append("unpriced work")
-    fingerprint = hashlib.sha256(json.dumps([change, data], sort_keys=True).encode()).hexdigest()
+    identity = [change, data.get("variant", "default"), data.get("seed", 0),
+                sorted((row["task"], row["fixture"]) for row in data["baseline"]),
+                [sorted({req["model"] for row in data[arm] for req in row["requests"]})
+                 for arm in ("baseline", "candidate")]]
+    fingerprint = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     # Never export task names, model identifiers, tool errors, prompts or links.
     return dict(experiment=fingerprint, change=change, tasks=candidate["tasks"],
                 accepted=candidate["accepted"], regressions=candidate["regressions"],

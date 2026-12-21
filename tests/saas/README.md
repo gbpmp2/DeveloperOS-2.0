@@ -1,5 +1,7 @@
 # Daybook pilot
 
+See [the 2.1 trial](pilot-21.md) and [optional hosted architecture](hosted.md). The original results below describe the 2.0 baseline.
+
 Run from the repository root. Only synthetic local data is supported.
 
 | Surface | Check | Pass condition |
@@ -11,7 +13,7 @@ Run from the repository root. Only synthetic local data is supported.
 Use a fresh temporary SQLite file per server and an isolated browser context per viewport.
 Stop on any unexpected network destination, private data or failed assertion.
 
-## Results on synthetic workspaces
+## Historical 2.0 results on synthetic workspaces
 
 This is a functioning local invoice app with a Python HTTP API, SQLite and a browser UI.
 No live customers, production traffic, provider credentials or payment services were used.
@@ -21,7 +23,7 @@ No causal claim about the impact of the whole stack is supported by this pilot.
 - Used the Superpowers test-first workflow. The initial red check failed because the ledger module was absent. Seven HTTP tests now cover authentication, cross-workspace history and writes, duplicate saves, refunds, validation, headers and request errors. Coverage.py 7.10.7 with branch measurement went from 91% to 96% for ledger.py after adding two error paths. The remaining lines start the server in the CLI.
 - Used the pinned gstack qa-only guide for the test plan and DeveloperOS Playwright for execution. The first public Chromium run took 31 ms to navigate locally at 390 px and 27 ms at 1280 px. Six axe scans across login, ledger and long-reference states found no violations. No horizontal overflow or uncaught page errors. These are local navigation samples, not field performance or human design scores. Screenshots are in the browser-evidence artifact.
 - The pinned Harness2 deterministic editor ran on two upstream synthetic ledgers at k=2. The application balance function agreed with all four parallel and sequential outputs. The upstream trial used 28 executions with zero extra on resume. This checks arithmetic and resumption. It did not optimize the entire app or run a paid agent.
-- The application controls are pilot-only. Workspace keys are ephemeral, logging out clears the browser field without server revocation, and the server is single-process with temporary storage. Do not deploy this server.
+- The original server used temporary storage and client-only sign-out. Version 2.1 adds revocation, optional persistence and concurrent request handling. This test server remains local only.
 
 ## Local model measurements
 

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 from route import route
+from skill_router import select
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/".agents/skills/skill-policy-engine"))
 from check import check, unique, writer_scope
@@ -27,7 +28,7 @@ def plan(queue):
         if claimed + len(result) >= 2 or task["state"] != "approved":
             continue
         order = task["order"]
-        required = check(order, "ready", None)
+        selection = select(order)
         scope = writer_scope(order)
         if order["owner"].strip().casefold() in owners or any(x == y or x in y.parents or y in x.parents
                                            for x in scope for y in busy):
@@ -44,7 +45,7 @@ def plan(queue):
         busy.extend(scope)
         owners.add(order["owner"].strip().casefold())
         result.append(dict(id=order["id"], owner=order["owner"], reviewer=reviewer,
-                           model=choice, required=required))
+                           model=choice, **selection))
     return result
 
 
