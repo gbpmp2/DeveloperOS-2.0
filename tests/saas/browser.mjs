@@ -59,6 +59,8 @@ try {
     await page.getByRole('button',{name:'Sign out'}).click()
     await page.getByLabel('Workspace key').waitFor()
     assert.equal(await page.getByLabel('Workspace key').inputValue(),'')
+    const revoked = await context.request.get(url+'/entries',{headers:{Authorization:'Bearer '+keys[width===390 ? 0 : 1]}})
+    assert.equal(revoked.status(),401)
     assert.deepEqual(errors,[])
     console.log(JSON.stringify({width,load_ms:load,errors:errors.length,entries:3}))
     await context.close()

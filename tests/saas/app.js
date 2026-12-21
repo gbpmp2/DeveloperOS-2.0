@@ -51,4 +51,13 @@ for (const id of ['login','entry']) el(id).onsubmit = async event => {
     button.disabled = false
   }
 }
-el('exit').onclick = () => { el('login').reset(); location.reload() }
+el('exit').onclick = async () => {
+  try {
+    const result = await fetch('/logout',{method:'POST',headers:{Authorization:'Bearer ' + el('key').value}})
+    if (!result.ok && result.status !== 401) throw Error()
+    el('login').reset()
+    location.reload()
+  } catch {
+    el('error').textContent = 'Sign out failed. Retry to revoke this key.'
+  }
+}

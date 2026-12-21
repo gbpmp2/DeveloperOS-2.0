@@ -6,6 +6,7 @@ import re
 import subprocess
 
 import toolkit
+from harness_cost import unique
 
 
 def health():
@@ -62,7 +63,7 @@ if __name__ == "__main__":
         print(json.dumps(health()))
     else:
         try:
-            data = json.loads(args.report.read_text(encoding="utf-8-sig"))
+            data = json.loads(args.report.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
             result = gate(data, args.sha, args.require)
         except (ValueError, TypeError, AttributeError, OSError) as error:
             parser.error(f"HOLD: {error}")

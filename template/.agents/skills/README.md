@@ -56,6 +56,8 @@ Start with the bundled [SaaS Product UX](saas-product-ux/SKILL.md) workflow and 
 
 ## SaaS security skills
 
+- [Prevent duplicate payments](duplicate-payment-prevention/SKILL.md) for billing, retry safety and reconciliation.
+
 - [Verify application controls with OWASP ASVS](owasp-asvs-verification/SKILL.md)
 - [Apply Microsoft’s Security Development Lifecycle](microsoft-sdl-review/SKILL.md)
 - [Review code with Microsoft DevSkim](microsoft-devskim/SKILL.md)

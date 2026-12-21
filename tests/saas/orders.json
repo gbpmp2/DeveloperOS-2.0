@@ -1,0 +1,182 @@
+[
+  {
+    "id": 1,
+    "schema": "entries(tenant,id,reference,cents)",
+    "goal": "Net balance in cents",
+    "sql": "select coalesce(coalesce(sum(cents),0),0) from entries where tenant=?"
+  },
+  {
+    "id": 2,
+    "schema": "entries(tenant,id,reference,cents)",
+    "goal": "Positive charges total",
+    "sql": "select coalesce(coalesce(sum(cents) filter(where cents>0),0),0) from entries where tenant=?"
+  },
+  {
+    "id": 3,
+    "schema": "entries(tenant,id,reference,cents)",
+    "goal": "Absolute refunded amount",
+    "sql": "select coalesce(-coalesce(sum(cents) filter(where cents<0),0),0) from entries where tenant=?"
+  },
+  {
+    "id": 4,
+    "schema": "entries(tenant,id,reference,cents)",
+    "goal": "Count distinct invoice references",
+    "sql": "select coalesce(count(distinct reference),0) from entries where tenant=?"
+  },
+  {
+    "id": 5,
+    "schema": "entries(tenant,id,reference,cents)",
+    "goal": "Number of refunds",
+    "sql": "select coalesce(count(*) filter(where cents<0),0) from entries where tenant=?"
+  },
+  {
+    "id": 6,
+    "schema": "entries(tenant,id,reference,cents)",
+    "goal": "Largest positive charge",
+    "sql": "select coalesce(coalesce(max(cents) filter(where cents>0),0),0) from entries where tenant=?"
+  },
+  {
+    "id": 7,
+    "schema": "entries(tenant,id,reference,cents)",
+    "goal": "Count references occurring more than once",
+    "sql": "select count(*) from (select reference from entries where tenant=? group by reference having count(*)>1)"
+  },
+  {
+    "id": 8,
+    "schema": "entries(tenant,id,reference,cents)",
+    "goal": "Count references with a negative net balance",
+    "sql": "select count(*) from (select reference from entries where tenant=? group by reference having sum(cents)<0)"
+  },
+  {
+    "id": 9,
+    "schema": "entries(tenant,id,reference,cents)",
+    "goal": "Count charge rows of at least 10000 cents",
+    "sql": "select coalesce(count(*) filter(where cents>=10000),0) from entries where tenant=?"
+  },
+  {
+    "id": 10,
+    "schema": "entries(tenant,id,reference,cents)",
+    "goal": "Sum absolute value of all movements",
+    "sql": "select coalesce(coalesce(sum(abs(cents)),0),0) from entries where tenant=?"
+  },
+  {
+    "id": 11,
+    "schema": "sessions(tenant,user_id,role,expires,revoked)",
+    "goal": "Count active sessions",
+    "sql": "select coalesce(count(*) filter(where expires>100 and revoked=0),0) from sessions where tenant=?"
+  },
+  {
+    "id": 12,
+    "schema": "sessions(tenant,user_id,role,expires,revoked)",
+    "goal": "Count revoked sessions including expired",
+    "sql": "select coalesce(sum(revoked),0) from sessions where tenant=?"
+  },
+  {
+    "id": 13,
+    "schema": "sessions(tenant,user_id,role,expires,revoked)",
+    "goal": "Distinct active users",
+    "sql": "select coalesce(count(distinct user_id) filter(where expires>100 and revoked=0),0) from sessions where tenant=?"
+  },
+  {
+    "id": 14,
+    "schema": "sessions(tenant,user_id,role,expires,revoked)",
+    "goal": "Number of active admin sessions",
+    "sql": "select coalesce(count(*) filter(where expires>100 and revoked=0 and role='admin'),0) from sessions where tenant=?"
+  },
+  {
+    "id": 15,
+    "schema": "sessions(tenant,user_id,role,expires,revoked)",
+    "goal": "Count expired unrevoked sessions",
+    "sql": "select coalesce(count(*) filter(where expires<=100 and revoked=0),0) from sessions where tenant=?"
+  },
+  {
+    "id": 16,
+    "schema": "sessions(tenant,user_id,role,expires,revoked)",
+    "goal": "Earliest active expiry",
+    "sql": "select coalesce(min(expires) filter(where expires>100 and revoked=0),0) from sessions where tenant=?"
+  },
+  {
+    "id": 17,
+    "schema": "sessions(tenant,user_id,role,expires,revoked)",
+    "goal": "Users with multiple active sessions, count",
+    "sql": "select count(*) from (select user_id from sessions where tenant=? and expires>100 and revoked=0 group by user_id having count(*)>1)"
+  },
+  {
+    "id": 18,
+    "schema": "sessions(tenant,user_id,role,expires,revoked)",
+    "goal": "Distinct roles in active sessions",
+    "sql": "select coalesce(count(distinct role) filter(where expires>100 and revoked=0),0) from sessions where tenant=?"
+  },
+  {
+    "id": 19,
+    "schema": "sessions(tenant,user_id,role,expires,revoked)",
+    "goal": "Count users with both revoked and unrevoked sessions",
+    "sql": "select count(*) from (select user_id from sessions where tenant=? group by user_id having min(revoked)=0 and max(revoked)=1)"
+  },
+  {
+    "id": 20,
+    "schema": "sessions(tenant,user_id,role,expires,revoked)",
+    "goal": "Count active sessions expiring by time 150 inclusive",
+    "sql": "select coalesce(count(*) filter(where revoked=0 and expires>100 and expires<=150),0) from sessions where tenant=?"
+  },
+  {
+    "id": 21,
+    "schema": "calls(tenant,task,model,tokens,nanos,accepted)",
+    "goal": "Total spend in nanos",
+    "sql": "select coalesce(sum(nanos),0) from calls where tenant=?"
+  },
+  {
+    "id": 22,
+    "schema": "calls(tenant,task,model,tokens,nanos,accepted)",
+    "goal": "Tokens spent on failed calls",
+    "sql": "select coalesce(sum(tokens) filter(where accepted=0),0) from calls where tenant=?"
+  },
+  {
+    "id": 23,
+    "schema": "calls(tenant,task,model,tokens,nanos,accepted)",
+    "goal": "Number of distinct successful tasks",
+    "sql": "select coalesce(count(distinct task) filter(where accepted=1),0) from calls where tenant=?"
+  },
+  {
+    "id": 24,
+    "schema": "calls(tenant,task,model,tokens,nanos,accepted)",
+    "goal": "Number of tasks requiring retries (multiple rows)",
+    "sql": "select count(*) from (select task from calls where tenant=? group by task having count(*)>1)"
+  },
+  {
+    "id": 25,
+    "schema": "calls(tenant,task,model,tokens,nanos,accepted)",
+    "goal": "Count tasks without any accepted call",
+    "sql": "select count(*) from (select task from calls where tenant=? group by task having max(accepted)=0)"
+  },
+  {
+    "id": 26,
+    "schema": "calls(tenant,task,model,tokens,nanos,accepted)",
+    "goal": "Peak total tokens for any one task",
+    "sql": "select coalesce(max(t),0) from (select sum(tokens) t from calls where tenant=? group by task)"
+  },
+  {
+    "id": 27,
+    "schema": "calls(tenant,task,model,tokens,nanos,accepted)",
+    "goal": "Count tasks that switched models",
+    "sql": "select count(*) from (select task from calls where tenant=? group by task having count(distinct model)>1)"
+  },
+  {
+    "id": 28,
+    "schema": "calls(tenant,task,model,tokens,nanos,accepted)",
+    "goal": "Total cost of accepted calls on model 'small'",
+    "sql": "select coalesce(sum(nanos) filter(where model='small' and accepted=1),0) from calls where tenant=?"
+  },
+  {
+    "id": 29,
+    "schema": "calls(tenant,task,model,tokens,nanos,accepted)",
+    "goal": "Number of calls priced at zero nanos",
+    "sql": "select coalesce(count(*) filter(where nanos=0),0) from calls where tenant=?"
+  },
+  {
+    "id": 30,
+    "schema": "calls(tenant,task,model,tokens,nanos,accepted)",
+    "goal": "Total cost of tasks that never succeeded",
+    "sql": "select coalesce(sum(c),0) from (select sum(nanos) c from calls where tenant=? group by task having max(accepted)=0)"
+  }
+]

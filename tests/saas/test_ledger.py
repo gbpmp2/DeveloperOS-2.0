@@ -68,6 +68,46 @@ class LedgerTests(unittest.TestCase):
             self.assertEqual(response.status, code)
             self.assertEqual(json.loads(response.read()), {})
 
+    def test_revocation(self):
+        self.assertEqual(self.call(self.a)[0], 200)
+        c = HTTPConnection(*self.server.server_address, timeout=3)
+        self.addCleanup(c.close)
+        c.request("POST", "/logout", headers={"Authorization":"Bearer "+self.a})
+        self.assertEqual(c.getresponse().status, 200)
+        self.assertEqual(self.call(self.a)[0], 401)
+        self.assertEqual(self.call(self.b)[0], 200)
+
+    def test_expiry(self):
+        from unittest.mock import patch
+        with patch("ledger.time.monotonic", return_value=10**15):
+            self.assertEqual(self.call(self.a)[0], 401)
+
+    def test_concurrent_retries(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(4) as pool:
+            statuses = list(pool.map(lambda _: self.call(self.a, self.entry)[0], range(4)))
+        self.assertEqual(sorted(statuses), [200,200,200,201])
+        self.assertEqual(self.call(self.a)[1]["balance"], 8000)
+
+    def test_restart(self):
+        self.call(self.a, self.entry)
+        earlier = self.server
+        self.server = ledger.start(earlier.path, 0)
+        self.addCleanup(self.server.server_close)
+        threading.Thread(target=self.server.serve_forever, args=(0.02,), daemon=True).start()
+        self.addCleanup(self.server.shutdown)
+        self.assertEqual(self.call(self.a)[0], 401)
+        first = next(iter(self.server.sessions))
+        self.assertEqual(self.call(first, self.entry)[0], 200)
+        self.assertEqual(self.call(first)[1]["balance"], 8000)
+
+    def test_recent_page_and_total(self):
+        for i in range(26):
+            self.call(self.a, dict(self.entry, key=f"order-{i:03}", cents=1))
+        result = self.call(self.a)[1]
+        self.assertEqual(len(result["entries"]), 25)
+        self.assertEqual(result["balance"], 26)
+
     def test_headers(self):
         c = HTTPConnection(*self.server.server_address, timeout=3)
         self.addCleanup(c.close)
