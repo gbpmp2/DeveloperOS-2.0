@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 import tempfile
 import scorecard
+from startup import read as read_profile
 from queue_plan import plan
 import toolkit
 
@@ -61,17 +62,17 @@ class VentureChecks(unittest.TestCase):
         second = copy.deepcopy(task)
         second["order"].update(id="WO-43", owner="second", scope=["src"])
         queue = dict(tasks=[task, second], remaining=dict(tokens=5000, micros=90000))
-        self.assertEqual(len(plan(queue)), 1)
+        self.assertEqual(len(plan(queue, dict(read_profile(), mode='growth'))), 1)
         second["order"]["scope"] = ["test"]
-        self.assertEqual(len(plan(queue)), 2)
+        self.assertEqual(len(plan(queue, dict(read_profile(), mode='growth'))), 2)
         queue["remaining"]["tokens"] = 2000
-        self.assertEqual(len(plan(queue)), 1)
+        self.assertEqual(len(plan(queue, dict(read_profile(), mode='growth'))), 1)
         second["state"] = "claimed"
         second["order"]["scope"] = ["src"]
-        self.assertEqual(plan(queue), [])
+        self.assertEqual(plan(queue, dict(read_profile(), mode='growth')), [])
         task["order"]["scope"] = ["../escape"]
         with self.assertRaises(ValueError):
-            plan(queue)
+            plan(queue, dict(read_profile(), mode='growth'))
 
     def test_optional_adapters_are_pinned(self):
         for name, cmd in toolkit.adapters().items():

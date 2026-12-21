@@ -9,7 +9,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]/".agents/skills/skill
 from check import check, unique, writer_scope
 
 
-def plan(queue):
+from startup import dashboard, read
+
+
+def plan(queue, profile=None):
+    settings = dashboard(read() if profile is None else profile)
     busy, owners, result, seen = [], set(), [], set()
     claimed = 0
     budget = {key: queue["remaining"][key] for key in ("tokens", "micros")}
@@ -25,10 +29,10 @@ def plan(queue):
             owners.add(order["owner"].strip().casefold())
             claimed += 1
     for task in queue["tasks"]:
-        if claimed + len(result) >= 2 or task["state"] != "approved":
+        if claimed + len(result) >= settings["writers"] or task["state"] != "approved":
             continue
         order = task["order"]
-        selection = select(order)
+        selection = select(order, mode=settings["mode"])
         scope = writer_scope(order)
         if order["owner"].strip().casefold() in owners or any(x == y or x in y.parents or y in x.parents
                                            for x in scope for y in busy):

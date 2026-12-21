@@ -24,7 +24,7 @@ class FactoryTest(unittest.TestCase):
 
     def test_verified(self):
         self.assertEqual(set(check(self.order, "verify", SHA)), {
-            "test:A1", "test:A2", "review-and-integrate",
+            "test:A1", "test:A2", "test:authorization", "test:tenant-denial", "review-and-integrate",
             "secure-endpoint-authorization", "multi-tenant-data-isolation"
         })
 
