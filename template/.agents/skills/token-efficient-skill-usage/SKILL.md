@@ -58,3 +58,9 @@ Trial removal of one redundant instruction or optional skill at a time. Compare 
 ## [DeveloperOS 2.1](../../../docs/developeros-2.1.md)
 
 Start with the skill list returned by queue_plan.py. Preserve mandatory risk controls and compare accepted tasks per token before adopting a smaller context.
+
+## Context engineering
+
+Resolve only relevant paths, deduplicate retrieved excerpts and measure the assembled context. On overflow narrow retrieval and recheck required evidence. Track provider tokens separately from character counts.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

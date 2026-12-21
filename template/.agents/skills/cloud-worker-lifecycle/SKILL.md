@@ -23,3 +23,9 @@ Test empty queue, duplicate delivery, forced termination, expired lease, exhaust
 ## Product evidence
 
 Check `bash factory/security.sh policy` and [runtime controls](../../../docs/venture-factory.md). Run offline checks with `bash factory/sandbox.sh IMAGE@sha256:DIGEST COMMAND` from a clean synthetic checkout. Verify blocked outbound traffic, no credentials, isolated writes and bounded shutdown. A policy declaration alone cannot prove isolation.
+
+## Agent permission governance
+
+Compare effective grants with the owner allowlist before dispatch. Enforce the intersection in the worker sandbox and token scopes. Test a denied operation without touching real data. Stop if any unexpected grant appears.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

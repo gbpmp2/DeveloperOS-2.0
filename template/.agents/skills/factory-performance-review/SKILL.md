@@ -42,3 +42,9 @@ Charge failed probes and composition attempts to the improvement budget. Report 
 ## [DeveloperOS 2.1](../../../docs/developeros-2.1.md)
 
 Run quality_gate.py on the measured outcomes. Report missing values, tail failures and cost per accepted change.
+
+## Production observability
+
+Measure request count, errors and p95 milliseconds over the same release window. Link the dashboard and trace sample. Hold when the sample is too small or either service threshold is crossed.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

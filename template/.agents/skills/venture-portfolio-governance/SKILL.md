@@ -18,3 +18,9 @@ description: Use when comparing ventures, allocating a shared operating budget o
 - [ ] Confirm there are no secrets, personal records or cross-venture indexes in the report.
 
 Use [factory performance](../factory-performance-review/SKILL.md) for delivery cost and quality.
+
+## Venture unit economics
+
+Use one currency and billing period per product. Reconcile AI, hosting, support and other variable costs against invoices. Compare contribution margin with the approved floor. Report cost per paying customer and investigate missing allocations.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

@@ -48,3 +48,9 @@ Fix failures and rerun verification before marking the task complete. Identify a
 ## Notes
 
 The starter template ships a workflow. Each product supplies its own routes, readiness contract, and test commands.
+
+## Integration contract testing
+
+Pin a redacted provider response and required field types from a reviewed consumer contract. Replay missing and changed fields, then exercise authentication, timeouts and retries against a disposable service.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

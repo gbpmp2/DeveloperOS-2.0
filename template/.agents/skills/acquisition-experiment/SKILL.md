@@ -25,3 +25,9 @@ No unapproved outreach, publishing, scraping, ad spend, simulated testimonials o
 
 ## Sources
 [PM Skills](https://github.com/phuryn/pm-skills) and [Marketing Skills](https://github.com/coreyhaines31/marketingskills)
+
+## Product growth engineering
+
+Predefine activation, cohort window, sample floor and retention guardrails. Compare successes over eligible users for each arm. Treat percentage point lift as descriptive until uncertainty and downstream harm are reviewed.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

@@ -38,3 +38,9 @@ Check existing implementations and supported dependencies with `python factory/t
 ## Additional review
 
 For a material scope tradeoff use [executive plan review](../executive-plan-review/SKILL.md). Carry the approved boundary into each slice. Name one acceptance example, one failure example, the smallest independently reversible change and its test command.
+
+## Vertical slice delivery
+
+Group cases by one reversible customer action. Include the entry point, API and persistence paths touched. Put denials and retry behavior in the same slice. Submit only independent ready orders and serialize overlapping scopes.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.

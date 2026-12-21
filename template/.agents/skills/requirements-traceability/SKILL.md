@@ -21,3 +21,9 @@ Run the [factory check](../../../docs/factory.md) in verify mode against the act
 ## Source
 
 [Reference](https://github.com/github/spec-kit)
+
+## Requirements compiler
+
+Version the requirement. Give every case a unique ID, starting state, action, exact expected value and independent check ID. Compile the plan and review the resulting scope and inferred risks. Invalidate earlier evidence on revision.
+
+Use the [2.3 evidence review](../../../docs/developeros-2.3.md) when a venture plan is present.
