@@ -43,7 +43,24 @@ try {
     }
     await add('Rejected','0')
     await page.getByRole('alert').waitFor()
+    // Lose a successful response, then retry through the actual UI.
+    const before = Date.now()
+    await page.route('**/entries', async route => {
+      const result = await route.fetch()
+      assert.ok(result.ok())
+      await route.abort()
+    }, {times:1})
     await add('Design retainer','80')
+    await page.getByRole('alert').waitFor()
+    const read = async key => (await context.request.get(url+'/entries',
+      {headers:{Authorization:'Bearer '+key}})).json()
+    const key = keys[width===390 ? 0 : 1]
+    assert.equal((await read(key)).balance,8000)
+    if (width===390) assert.deepEqual((await read(keys[1])).entries,[])
+    await add('Design retainer','80')
+    await page.getByText('$80.00',{exact:true}).first().waitFor()
+    assert.deepEqual((await read(key)).entries,[['Design retainer',8000]])
+    console.log(JSON.stringify({width,retry_ms:Date.now()-before,commits:1}))
     await page.getByText('Design retainer').waitFor()
     await add('Credit issued','-20')
     await page.getByText('$60.00',{exact:true}).waitFor()
