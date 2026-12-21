@@ -13,6 +13,16 @@ ROOT = Path(__file__).parent
 SHA = "a"*40
 
 
+class Quality(unittest.TestCase):
+    def test_targets(self):
+        from quality_gate import MINIMUM, ZERO, assess
+        passed = dict(MINIMUM, **dict.fromkeys(ZERO, 0), quality_preserved=True)
+        self.assertEqual(assess(passed)["decision"], "manual-review")
+        for field in passed:
+            self.assertEqual(assess(dict(passed, **{field:None}))["decision"], "HOLD")
+        self.assertEqual(assess(dict(passed,tenant_failures=1))["decision"], "HOLD")
+
+
 class Routing(unittest.TestCase):
     def test_policy_inventory(self):
         from check import POLICY
@@ -62,6 +72,20 @@ class Spending(unittest.TestCase):
         book.reserve("A", "two", "m", 10, 5)
         book.settle("two", 1, 0, 1)
         self.assertRaises(ValueError, book.reserve, "A", "three", "m", 1, 1)
+
+    def test_week_and_cache(self):
+        from datetime import datetime, timezone, timedelta
+        from unittest.mock import patch
+        start = datetime(2026, 12, 21, tzinfo=timezone.utc)
+        with patch("budget.datetime") as clock:
+            clock.now.return_value = start
+            self.book.reserve("first", "one", "m", 80, 10)
+            self.book.settle("one", 80, 0, 10)
+            clock.now.return_value = start + timedelta(days=1)
+            self.assertRaises(ValueError, self.book.reserve, "second", "two", "m", 70, 10)
+            clock.now.return_value = start + timedelta(days=7)
+            self.book.reserve("second", "two", "m", 70, 10)
+            self.assertRaises(ValueError, self.book.reserve, "third", "two", "m", 1, 1)
 
     def test_atomic(self):
         def attempt(i):

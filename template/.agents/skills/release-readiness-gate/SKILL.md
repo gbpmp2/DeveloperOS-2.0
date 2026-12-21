@@ -38,3 +38,7 @@ See the [guide map and checks](../../../docs/gstack.md).
 ## Workflow experiments
 
 A successful Harness2 experiment is evidence for review only. Require fresh checks on the composed candidate SHA and preserve manual merge authority.
+
+## [DeveloperOS 2.1](../../../docs/developeros-2.1.md)
+
+For DeveloperOS template PRs run release_verify.py on trusted code. Treat the local report as a preflight. Hold on missing GitHub evidence.

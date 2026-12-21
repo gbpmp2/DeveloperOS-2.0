@@ -27,8 +27,9 @@ class Ledger:
         if not rates or not all(isinstance(v, str) and v.strip() for v in (task, key, model)):
             raise ValueError("Missing request identity or rate")
         a, b, c = rates
+        units(inputs, outputs, a, b, c)
         nanos = max(a, b)*inputs + c*outputs
-        units(inputs, outputs, depth, a, b, c, nanos, inputs+outputs,
+        units(depth, nanos, inputs+outputs,
               self.rules["attempts"], self.rules["depth"])
         if not outputs or not 1 <= depth <= self.rules["depth"]:
             raise ValueError("Invalid output or recursion budget")
@@ -76,3 +77,34 @@ class Ledger:
         with closing(self.connect()) as db:
             return dict(zip(("tokens","nanos","calls"), db.execute(
                 "SELECT coalesce(sum(tokens),0),coalesce(sum(nanos),0),count(*) FROM usage").fetchone()))
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    from pathlib import Path
+    from harness_cost import unique
+
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("journal", type=Path)
+    cli.add_argument("rules", type=Path)
+    commands = cli.add_subparsers(dest="command", required=True)
+    pre = commands.add_parser("reserve")
+    for field in ("task", "key", "model"):
+        pre.add_argument(field)
+    for field in ("inputs", "outputs", "depth"):
+        pre.add_argument(field, type=int)
+    post = commands.add_parser("settle")
+    post.add_argument("key")
+    for field in ("uncached", "cached", "output"):
+        post.add_argument(field, type=int)
+    commands.add_parser("status")
+    args = cli.parse_args()
+    try:
+        ledger = Ledger(args.journal, json.loads(args.rules.read_text(), object_pairs_hook=unique))
+        if args.command == "reserve":
+            ledger.reserve(args.task, args.key, args.model, args.inputs, args.outputs, args.depth)
+        if args.command == "settle":
+            ledger.settle(args.key, args.uncached, args.cached, args.output)
+        print(json.dumps(dict(ledger.summary(), pending=ledger.pending())))
+    except (ValueError, KeyError, TypeError, sqlite3.Error, OSError) as error:
+        cli.error(f"HOLD: {error}")

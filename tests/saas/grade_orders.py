@@ -81,6 +81,11 @@ def decode(raw):
     return values
 
 
+def normalized(raw):
+    match = re.fullmatch(r"```json\s*([\s\S]*?)\s*```", raw.strip())
+    return decode(match.group(1) if match else raw)
+
+
 def measure(folder):
     rows = {}
     for path in folder.glob("*.json"):
@@ -94,17 +99,20 @@ def measure(folder):
     output = {}
     with closing(database()) as db:
         for guided in (False, True):
-            grades, usage = {}, []
+            grades, usage, diagnostic = {}, [], {}
             for i in range(6):
                 row = rows[i,guided]
                 usage.append({k:row[k] for k in ("inputs","outputs","ms","load_ms")})
                 queries = decode(row["response"])
+                recovered = normalized(row["response"])
                 for offset, item in enumerate(TASKS[i*5:i*5+5]):
                     grades[item["id"]] = evaluate(db,item,queries[offset]) if queries else "format"
+                    diagnostic[item["id"]] = evaluate(db,item,recovered[offset]) if recovered else "format"
             passed = list(grades.values()).count("pass")
             tokens = sum(r["inputs"]+r["outputs"] for r in usage)
             output["structured" if guided else "plain"] = dict(
                 outcomes=grades, batches=usage, accepted=passed, tokens=tokens,
+                normalized_outcomes=diagnostic, normalized_passed=list(diagnostic.values()).count("pass"),
                 tokens_per_accepted=round(tokens/passed, 2) if passed else None)
     return output
 

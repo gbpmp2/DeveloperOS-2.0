@@ -71,6 +71,12 @@ def infer(order, changed=()):
     import re
     words = set(re.split("[^a-z0-9]+", " ".join([*order["scope"], *changed]).lower()))
     risks = set(order["risks"]) | {r for r, keys in HINTS.items() if keys & words}
+    if order.get("kind") == "landing":
+        risks.update(("conversion", "ui"))
+    if order.get("kind") == "release":
+        risks.update(("auth", "migration"))
+    if order.get("kind") == "product":
+        risks.update(("architecture", "discovery"))
     if "api" in risks:
         risks.add("tenant")
     return risks
@@ -94,6 +100,8 @@ def check(order, mode, sha):
     risks = infer(order) | {"general"}
     require(risks <= POLICY.keys(), "unknown risk")
     required = {"test:" + k for k in order["criteria"]} | {POLICY[r] for r in risks}
+    if order.get("kind") == "release":
+        required.add("release-readiness-gate")
     if "ui" in risks:
         required.add("saas-product-ux")
     if "benchmark" in risks:

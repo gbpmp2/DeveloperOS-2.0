@@ -1,0 +1,218 @@
+{
+  "plain": {
+    "outcomes": {
+      "1": "format",
+      "2": "format",
+      "3": "format",
+      "4": "format",
+      "5": "format",
+      "6": "format",
+      "7": "format",
+      "8": "format",
+      "9": "format",
+      "10": "format",
+      "11": "format",
+      "12": "format",
+      "13": "format",
+      "14": "format",
+      "15": "format",
+      "16": "format",
+      "17": "format",
+      "18": "format",
+      "19": "format",
+      "20": "format",
+      "21": "format",
+      "22": "format",
+      "23": "format",
+      "24": "format",
+      "25": "format",
+      "26": "format",
+      "27": "format",
+      "28": "format",
+      "29": "format",
+      "30": "format"
+    },
+    "batches": [
+      {
+        "inputs": 87,
+        "outputs": 122,
+        "ms": 71280,
+        "load_ms": 32873
+      },
+      {
+        "inputs": 105,
+        "outputs": 157,
+        "ms": 48870,
+        "load_ms": 15
+      },
+      {
+        "inputs": 118,
+        "outputs": 143,
+        "ms": 45859,
+        "load_ms": 15
+      },
+      {
+        "inputs": 133,
+        "outputs": 140,
+        "ms": 44551,
+        "load_ms": 17
+      },
+      {
+        "inputs": 105,
+        "outputs": 111,
+        "ms": 40047,
+        "load_ms": 20
+      },
+      {
+        "inputs": 111,
+        "outputs": 132,
+        "ms": 42901,
+        "load_ms": 21
+      }
+    ],
+    "accepted": 0,
+    "tokens": 1464,
+    "normalized_outcomes": {
+      "1": "wrong-result",
+      "2": "pass",
+      "3": "pass",
+      "4": "pass",
+      "5": "pass",
+      "6": "pass",
+      "7": "pass",
+      "8": "pass",
+      "9": "pass",
+      "10": "pass",
+      "11": "pass",
+      "12": "wrong-result",
+      "13": "pass",
+      "14": "pass",
+      "15": "pass",
+      "16": "wrong-result",
+      "17": "wrong-result",
+      "18": "pass",
+      "19": "wrong-result",
+      "20": "wrong-result",
+      "21": "wrong-result",
+      "22": "wrong-result",
+      "23": "pass",
+      "24": "pass",
+      "25": "wrong-result",
+      "26": "contract",
+      "27": "wrong-result",
+      "28": "wrong-result",
+      "29": "pass",
+      "30": "contract"
+    },
+    "normalized_passed": 17,
+    "tokens_per_accepted": null
+  },
+  "structured": {
+    "outcomes": {
+      "1": "wrong-result",
+      "2": "wrong-result",
+      "3": "pass",
+      "4": "pass",
+      "5": "wrong-result",
+      "6": "pass",
+      "7": "contract",
+      "8": "pass",
+      "9": "pass",
+      "10": "pass",
+      "11": "pass",
+      "12": "wrong-result",
+      "13": "pass",
+      "14": "pass",
+      "15": "pass",
+      "16": "pass",
+      "17": "pass",
+      "18": "pass",
+      "19": "wrong-result",
+      "20": "wrong-result",
+      "21": "wrong-result",
+      "22": "pass",
+      "23": "pass",
+      "24": "contract",
+      "25": "contract",
+      "26": "wrong-result",
+      "27": "sql-error",
+      "28": "wrong-result",
+      "29": "pass",
+      "30": "contract"
+    },
+    "batches": [
+      {
+        "inputs": 118,
+        "outputs": 122,
+        "ms": 37742,
+        "load_ms": 16
+      },
+      {
+        "inputs": 136,
+        "outputs": 186,
+        "ms": 58228,
+        "load_ms": 18
+      },
+      {
+        "inputs": 149,
+        "outputs": 209,
+        "ms": 66891,
+        "load_ms": 13
+      },
+      {
+        "inputs": 164,
+        "outputs": 168,
+        "ms": 53715,
+        "load_ms": 15
+      },
+      {
+        "inputs": 136,
+        "outputs": 188,
+        "ms": 61613,
+        "load_ms": 16
+      },
+      {
+        "inputs": 142,
+        "outputs": 187,
+        "ms": 64942,
+        "load_ms": 17
+      }
+    ],
+    "accepted": 16,
+    "tokens": 1905,
+    "normalized_outcomes": {
+      "1": "wrong-result",
+      "2": "wrong-result",
+      "3": "pass",
+      "4": "pass",
+      "5": "wrong-result",
+      "6": "pass",
+      "7": "contract",
+      "8": "pass",
+      "9": "pass",
+      "10": "pass",
+      "11": "pass",
+      "12": "wrong-result",
+      "13": "pass",
+      "14": "pass",
+      "15": "pass",
+      "16": "pass",
+      "17": "pass",
+      "18": "pass",
+      "19": "wrong-result",
+      "20": "wrong-result",
+      "21": "wrong-result",
+      "22": "pass",
+      "23": "pass",
+      "24": "contract",
+      "25": "contract",
+      "26": "wrong-result",
+      "27": "sql-error",
+      "28": "wrong-result",
+      "29": "pass",
+      "30": "contract"
+    },
+    "normalized_passed": 16,
+    "tokens_per_accepted": 119.06
+  }
+}

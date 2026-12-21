@@ -38,3 +38,7 @@ Compare matched tasks with and without one optional review using `python factory
 ## Workflow experiments
 
 Charge failed probes and composition attempts to the improvement budget. Report the break-even number of accepted tasks and flag any missing price data.
+
+## [DeveloperOS 2.1](../../../docs/developeros-2.1.md)
+
+Run quality_gate.py on the measured outcomes. Report missing values, tail failures and cost per accepted change.

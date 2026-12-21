@@ -1,8 +1,9 @@
 ---
 name: application-pilot
 description: Use when validating autonomous delivery on a real product before granting wider execution or merge rights.
-type: workflow
-lifecycle: active
+metadata:
+  type: workflow
+  lifecycle: active
 ---
 
 # Run a bounded application pilot
@@ -22,3 +23,7 @@ A failed check must prevent merge. A lost worker must not duplicate work. Requir
 ## Product evidence
 
 Follow the [venture rollout](../../../docs/venture-factory.md). Capture one owner-approved issue, CI artifacts, termination and recovery evidence, staged activation and an independently observed customer outcome. A synthetic checkout only proves the harness. Record blocked live checks explicitly.
+
+## [DeveloperOS 2.1](../../../docs/developeros-2.1.md)
+
+Require matched tasks, an isolated data set, a separate holdout and measurements per accepted result. Report missing evidence explicitly.

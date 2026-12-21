@@ -17,12 +17,14 @@ def evaluate(data, sha, jobs, artifacts):
     if (not re.fullmatch("[0-9a-f]{40}", sha) or data.get("head") != sha or
             data.get("sha") != sha or data.get("base") != "main"):
         reasons.append("candidate or base changed")
-    if data.get("unresolved") != 0:
+    if type(data.get("unresolved")) is not int or data["unresolved"] != 0:
         reasons.append("unresolved review threads")
     latest = {}
     for review in data["reviews"]:
         if review["state"] in {"APPROVED", "CHANGES_REQUESTED", "DISMISSED"}:
             latest[review["login"].casefold()] = review
+    if not isinstance(data["trusted"], list) or not all(isinstance(v, str) and v.strip() for v in data["trusted"]):
+        raise ValueError("Expected trusted reviewer list")
     allow = {name.casefold() for name in data["trusted"]} - {data["author"].casefold()}
     if not any(r["state"] == "APPROVED" and r["sha"] == sha and user in allow
                for user, r in latest.items()):

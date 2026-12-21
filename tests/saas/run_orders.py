@@ -8,6 +8,10 @@ import subprocess
 import time
 
 import meter
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/"template/factory"))
+from budget import Ledger
 
 ROOT = Path(__file__).resolve().parent
 TASKS = json.loads((ROOT / "orders.json").read_text())
@@ -28,6 +32,9 @@ def prompt(batch, assisted):
 
 
 def collect(folder):
+    ledger = Ledger(folder / "reservations.sqlite", dict(
+        task=[4900,0], day=[30000,0], week=[30000,0], rates={meter.MODEL:[0,0,0]},
+        attempts=2, depth=1))
     model = next(m for m in meter.request("tags")["models"] if m["name"] == meter.MODEL)
     if model.get("remote_host") or model["digest"] != DIGEST:
         raise ValueError("Use the reviewed local model")
@@ -41,8 +48,14 @@ def collect(folder):
             key = hashlib.sha256(json.dumps([DIGEST, body], sort_keys=True).encode()).hexdigest()
             path = folder / (key + ".json")
             if path.exists():
+                prior = json.loads(path.read_text())
+                if (prior["digest"] != DIGEST or prior["batch"] != i or prior["guided"] != guided
+                        or not isinstance(prior["response"], str)):
+                    raise ValueError("Mismatched checkpoint")
                 continue
+            ledger.reserve(f"batch-{i}", key, meter.MODEL, 2048, body["options"]["num_predict"])
             result = meter.request("generate", body)
+            ledger.settle(key, result["prompt_eval_count"], 0, result["eval_count"])
             row = dict(batch=i, guided=guided, digest=DIGEST, inputs=result["prompt_eval_count"],
                        outputs=result["eval_count"], ms=round(result["total_duration"]/1e6),
                        load_ms=round(result["load_duration"]/1e6))

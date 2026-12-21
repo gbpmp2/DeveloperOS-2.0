@@ -14,6 +14,8 @@ KINDS = {
     "product": ["venture-product-brief", "product-architecture", "select-product-stack"],
     "release": ["release-readiness-gate", "release-and-recover", "security-threat-model"],
 }
+
+
 def select(order, changed=()):
     check(order, "ready", None)
     risks = infer(order, changed)

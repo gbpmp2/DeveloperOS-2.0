@@ -42,3 +42,7 @@ Validate the routing plan with `python factory/route.py factory/route.example.js
 ## Workflow experiments
 
 Reserve budget for probing, composition, held-out verification and retries before the first call. Enforce a shared cap across concurrent trials and stop when the remaining allowance cannot fund verification.
+
+## [DeveloperOS 2.1](../../../docs/developeros-2.1.md)
+
+Reserve each call before dispatch and settle recorded usage. Retain pending reservations after interruption.

@@ -52,6 +52,7 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(len(self.call(self.a)[1]["entries"]), 1)
 
     def test_validation(self):
+        self.assertEqual(self.call(self.a, dict(self.entry, reference="a\nb"))[0], 400)
         for value in (True, 0, 0.2, None, 10**12):
             self.assertEqual(self.call(self.a, dict(self.entry, cents=value))[0], 400)
         self.assertEqual(self.call(self.a, dict(self.entry, reference="  "))[0], 400)

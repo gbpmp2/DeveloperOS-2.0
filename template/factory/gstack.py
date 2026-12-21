@@ -67,5 +67,6 @@ if __name__ == "__main__":
             result = gate(data, args.sha, args.require)
         except (ValueError, TypeError, AttributeError, OSError) as error:
             parser.error(f"HOLD: {error}")
+        result["scope"] = "local evidence only"
         print(json.dumps(result))
         raise SystemExit(int(result["decision"] != "READY"))

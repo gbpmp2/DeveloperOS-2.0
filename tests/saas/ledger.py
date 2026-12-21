@@ -60,10 +60,11 @@ class Handler(BaseHTTPRequestHandler):
         with closing(sqlite3.connect(self.server.path)) as db, db:
             if not write:
                 db.execute("BEGIN")
-                total = db.execute("SELECT coalesce(sum(cents),0) FROM entries WHERE tenant=?", (tenant,)).fetchone()[0]
+                older = db.execute("SELECT coalesce(sum(cents),0) FROM (SELECT cents FROM entries "
+                                   "WHERE tenant=? ORDER BY rowid DESC LIMIT -1 OFFSET 25)", (tenant,)).fetchone()[0]
                 rows = db.execute("SELECT reference,cents FROM entries WHERE tenant=? ORDER BY rowid DESC LIMIT 25",
                                   (tenant,)).fetchall()
-                return self.send(200, dict(workspace=tenant, entries=rows, balance=total))
+                return self.send(200, dict(workspace=tenant, entries=rows, balance=older + balance(value for _, value in rows)))
             if self.headers.get_content_type() != "application/json":
                 return self.send(415, {})
             try:
@@ -76,7 +77,7 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(row, dict) or set(row) != {"reference", "cents", "key"}:
                 return self.send(400, {})
             ref, cents, key = row["reference"], row["cents"], row["key"]
-            if (not isinstance(ref, str) or not 1 <= len(ref.strip()) <= 80
+            if (not isinstance(ref, str) or not 1 <= len(ref.strip()) <= 80 or not ref.isprintable()
                     or type(cents) is not int or not 0 < abs(cents) <= 100000000
                     or not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9-]{8,64}", key)):
                 return self.send(400, {})

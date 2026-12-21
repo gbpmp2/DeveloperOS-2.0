@@ -1,0 +1,14 @@
+{
+  "coverage": 94,
+  "performance": 100,
+  "accessibility": 100,
+  "required_checks": null,
+  "critical_journeys": null,
+  "recovery": null,
+  "token_reduction": -30.12,
+  "critical_findings": null,
+  "tenant_failures": 0,
+  "serious_accessibility": 0,
+  "unauthorized_merges": 0,
+  "quality_preserved": false
+}
