@@ -4,6 +4,7 @@ from itertools import product
 import json
 from pathlib import Path
 
+from startup import read as read_profile
 from queue_plan import plan
 
 FIXTURE = Path(__file__).with_name("queue.example.json")
@@ -23,7 +24,7 @@ def verify():
         broken = deepcopy(sample)
         broken["tasks"][1]["order"][field] = value
         try:
-            plan(broken)
+            plan(broken, dict(read_profile(), mode='growth'))
         except ValueError:
             invalid += 1
         else:
@@ -39,7 +40,7 @@ def verify():
         sample["tasks"] = [claim, candidate] if reverse else [candidate, claim]
         sample["remaining"].update(tokens=tokens, micros=micros)
         expected = not (paths[path] or same) and tokens >= 2000 and micros >= 40000
-        actual = [row["id"] for row in plan(sample)]
+        actual = [row["id"] for row in plan(sample, dict(read_profile(), mode='growth'))]
         if actual != (["WO-42"] if expected else []):
             raise RuntimeError(f"Unexpected plan {actual} for {path, same, reverse, tokens, micros}")
         cases += 1

@@ -59,7 +59,7 @@ def writer_scope(order):
 HINTS = {
     "api": {"api", "routes", "endpoints", "webhooks"},
     "auth": {"auth", "oauth", "sessions", "login"},
-    "billing": {"billing", "payments", "stripe"},
+    "billing": {"billing", "payments", "stripe", "payment", "refund", "refunds", "checkout", "invoice", "invoices"},
     "tenant": {"tenant", "tenants", "workspace", "workspaces", "db", "sql", "migrations"},
     "migration": {"migrations", "migration"},
     "ui": {"ui", "frontend", "tsx", "jsx", "css", "html"},
@@ -77,6 +77,8 @@ def infer(order, changed=()):
         risks.update(("auth", "migration"))
     if order.get("kind") == "product":
         risks.update(("architecture", "discovery"))
+    if 'billing' in risks:
+        risks.update(('auth','tenant'))
     if "api" in risks:
         risks.add("tenant")
     return risks
@@ -106,6 +108,11 @@ def check(order, mode, sha):
         required.add("saas-product-ux")
     if "benchmark" in risks:
         required.add("token-efficient-skill-usage")
+    for risk, tests in {"billing":["financial-boundary","replay"],
+                        "tenant":["tenant-denial"], "api":["authorization"],
+                        "auth":["authorization"], "ui":["browser"]}.items():
+        if risk in risks:
+            required.update("test:"+name for name in tests)
     if mode == "verify":
         import re
         require(re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", sha or ""), "full SHA required")
@@ -121,10 +128,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=["ready", "verify"])
     parser.add_argument("order", type=Path)
-    parser.add_argument("--sha")
+    parser.add_argument('--changed', nargs='*', default=[])
+    parser.add_argument('--sha')
     args = parser.parse_args()
     try:
         data = json.loads(args.order.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+        if args.changed:
+            check(data, 'ready', None)
+            data['risks'] = sorted(infer(data, args.changed))
         print(json.dumps({"required": check(data, args.mode, args.sha)}))
     except (ValueError, OSError) as error:
         sys.exit(f"Blocked: {error}")

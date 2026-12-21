@@ -5,6 +5,7 @@ import unittest
 
 from capabilities import ROOT, ROUTES, resolve
 from evidence import benchmark, portfolio
+from startup import read as read_profile
 from queue_plan import check, plan
 
 
@@ -34,11 +35,11 @@ class CoverageTests(unittest.TestCase):
             task["order"].update(id=str(number), owner=str(number), scope=[f"src/{number}"])
             task["state"] = "approved"
             queue["tasks"].append(task)
-        self.assertEqual([entry["id"] for entry in plan(queue)], ["2"])
+        self.assertEqual([entry["id"] for entry in plan(queue, dict(read_profile(), mode='growth'))], ["2"])
         queue["tasks"][1]["order"]["owner"] = " TEAM-A "
-        self.assertEqual([entry["id"] for entry in plan(queue)], ["3"])
+        self.assertEqual([entry["id"] for entry in plan(queue, dict(read_profile(), mode='growth'))], ["3"])
         queue["tasks"][1]["state"] = "claimed"
-        self.assertEqual(plan(queue), [])
+        self.assertEqual(plan(queue, dict(read_profile(), mode='growth')), [])
 
     def test_matched_trials(self):
         rows = fixture("benchmark")

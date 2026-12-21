@@ -1,0 +1,14 @@
+{
+  "mode": "startup",
+  "growth": {
+    "customers": 100,
+    "paid": 10
+  },
+  "started": null,
+  "first_sale": null,
+  "customers": 0,
+  "interviews": 0,
+  "paid": 0,
+  "currency": "USD",
+  "features": []
+}
