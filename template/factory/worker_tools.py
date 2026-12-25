@@ -15,13 +15,13 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 HOME = Path(os.environ.get("DEVELOPEROS_TOOLS", Path.home() / ".developeros" / "tools")).resolve()
 QMD = "2.9.0"
-GRUNTAS = "2026.12.27"
+GRUNTAS = "2026.12.30"
 DIGESTS = {
-    "darwin_amd64": "1f020ad02397ea4e2330a274bcc49a971cae1d3fe435f13a6eae8a17e7a51aee",
-    "darwin_arm64": "37657db198708492e593f12d2d24601399829006081f5cb98414ce62bfe613b9",
-    "linux_amd64": "8deba3aea21a685b6218c3f3600dfe5ae9f7f38aeb291bf9b338b62af7586b7c",
-    "linux_arm64": "89eba2da2dc89f1dcada4cb177c651db07eace2fc8530e354b15db47bd7046d4",
-    "windows_amd64": "ff556a02dd8d8fd4228ffe35a91e008cd22928ff425df408fd7c67fb26116fe8",
+    "darwin_amd64": "b7bf653cb066262c65a6220b8896f722d314ab9eaaa5f860a84bad7cabd33d21",
+    "darwin_arm64": "af0e6a83777d8810987ab303ea89a1e0de126d48523c6789da34db0da230b807",
+    "linux_amd64": "5517eab71cf8abeafca6942369c0b5ee169cf7b97f7eac4d72e34dd2d5549ef0",
+    "linux_arm64": "0d32eb03d81fdf4e5c16d12105c197c87bb253a9502ca8cf000b7cb588cf1211",
+    "windows_amd64": "bc8ed32fcfb57ebc5945e636cc0a1b295d4f7b4c219b85cf7de990e3c5dd157e",
 }
 ARCH = {"x86_64": "amd64", "aarch64": "arm64"}.get(platform.machine().lower(), platform.machine().lower())
 TARGET = f"{platform.system().lower()}_{ARCH}"
